@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import csv, json, ipaddress
+import hashlib
 from pathlib import Path
 from src.version import VERSION
 from src.processing_trace import record_step
@@ -42,13 +43,53 @@ def normalize(rows):
           "authorized":str(e.get('authorized','')).strip().lower()})
     return sorted(out,key=lambda e:e['timestamp'])
 
+def generate_alert_id(rule_id, anchor, evidence, entity):
+    """Generate a stable and deterministic alert ID."""
+    identity = {
+        "rule_id": rule_id,
+        "timestamp": anchor.isoformat(),
+        "entity": entity,
+        "evidence": sorted(
+            json.dumps(
+                item,
+                sort_keys=True,
+                ensure_ascii=False,
+                separators=(",", ":")
+            )
+            for item in evidence
+        )
+    }
+
+    serialized = json.dumps(
+        identity,
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":")
+    )
+
+    digest = hashlib.sha256(
+        serialized.encode("utf-8")
+    ).hexdigest()
+
+    return f"{rule_id}-{digest}"
+
 def alert(rule_id, anchor, evidence, severity, entity):
-    name,technique,advice=RULES[rule_id]
-    return {"id":f"{rule_id}-{len(evidence):03d}-{anchor.strftime('%Y%m%d%H%M%S')}",
-      "rule_id":rule_id,"title":name,"severity":severity,"entity":entity,
-      "timestamp":anchor.isoformat(),"evidence_count":len(evidence),
-      "evidence":evidence[:10],"mitre_attack":technique,"recommendation":advice,
-      "confidence":"heurística: requer validação humana"}
+    name, technique, advice = RULES[rule_id]
+
+    return {
+        "id": generate_alert_id(rule_id, anchor, evidence, entity),
+        "rule_id": rule_id,
+        "title": name,
+        "severity": severity,
+        "entity": entity,
+        "timestamp": anchor.isoformat(),
+        "evidence_count": len(evidence),
+        "evidence": evidence[:10],
+        "mitre_attack": technique,
+        "recommendation": advice,
+        "confidence": "heurística: requer validação humana"
+    }
+
 
 def detect(events,window_minutes=10,fail_threshold=5,spray_accounts=4,trace=None):
     events=normalize(events) if events and isinstance(events[0].get('timestamp'),str) else events
