@@ -72,7 +72,26 @@ def generate_alert_id(rule_id, anchor, evidence, entity):
     ).hexdigest()
 
     return f"{rule_id}-{digest}"
+
 def alert(rule_id, anchor, evidence, severity, entity):
+    name, technique, advice = RULES[rule_id]
+
+    return {
+        "id": generate_alert_id(rule_id, anchor, evidence, entity),
+        "rule_id": rule_id,
+        "title": name,
+        "severity": severity,
+        "entity": entity,
+        "timestamp": anchor.isoformat(),
+        "evidence_count": len(evidence),
+        "evidence": evidence[:10],
+        "mitre_attack": technique,
+        "recommendation": advice,
+        "confidence": "heurística: requer validação humana"
+    }
+
+
+
     name,technique,advice=RULES[rule_id]
    return {"id":generate_alert_id(rule_id, anchor, evidence, entity),
       "rule_id":rule_id,"title":name,"severity":severity,"entity":entity,
