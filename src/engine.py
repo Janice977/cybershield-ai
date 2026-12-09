@@ -28,20 +28,67 @@ def read_events(path, trace=None):
     record_step(trace, "Validação", f"{len(events)} evento(s) válido(s); {len(rows)-len(events)} descartado(s).")
     return events
 
+
 def normalize(rows):
-    out=[]
-    for i,e in enumerate(rows):
-        if not isinstance(e,dict): continue
+    out = []
+    seen = set()
+
+    for e in rows:
+        if not isinstance(e, dict):
+            continue
+
         try:
-            dt=datetime.fromisoformat(str(e['timestamp']).replace('Z','+00:00'))
-            if dt.tzinfo is None: continue
-            dt=dt.astimezone(timezone.utc)
-        except (KeyError,ValueError,TypeError): continue
-        out.append({"timestamp":dt,"event_type":str(e.get('event_type',''))[:80],
-          "src_ip":str(e.get('src_ip',''))[:64],"username":str(e.get('username',''))[:100],
-          "asset":str(e.get('asset',''))[:100],"value":str(e.get('value',''))[:100],
-          "authorized":str(e.get('authorized','')).strip().lower()})
-    return sorted(out,key=lambda e:e['timestamp'])
+            dt = datetime.fromisoformat(
+                str(e['timestamp']).replace('Z', '+00:00')
+            )
+
+            if dt.tzinfo is None:
+                continue
+
+            dt = dt.astimezone(timezone.utc)
+
+        except (KeyError, ValueError, TypeError):
+            continue
+
+        source = e.get('source')
+        event_id = e.get('event_id')
+
+        if (
+            isinstance(source, str) and source.strip()
+            and isinstance(event_id, str) and event_id.strip()
+        ):
+            try:
+                fingerprint = json.dumps(
+                    e,
+                    sort_keys=True,
+                    ensure_ascii=True,
+                    separators=(',', ':'),
+                    allow_nan=False
+                )
+
+            except (TypeError, ValueError):
+                fingerprint = None
+
+            if fingerprint is not None:
+                if fingerprint in seen:
+                    continue
+
+                seen.add(fingerprint)
+
+        out.append({
+            'timestamp': dt,
+            'event_type': str(e.get('event_type', ''))[:80],
+            'src_ip': str(e.get('src_ip', ''))[:64],
+            'username': str(e.get('username', ''))[:100],
+            'asset': str(e.get('asset', ''))[:100],
+            'value': str(e.get('value', ''))[:100],
+            'authorized': str(
+                e.get('authorized', '')
+            ).strip().lower()
+        })
+
+    return sorted(out, key=lambda e: e['timestamp'])
+
 
 def generate_alert_id(rule_id, anchor, evidence, entity):
     """Generate a stable and deterministic alert ID."""
