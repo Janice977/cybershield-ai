@@ -27,7 +27,10 @@ def test_sample_trace_matches_real_results():
     assert len(trace) == 11
     assert [entry["etapa"] for entry in trace] == list(range(1, 12))
     assert trace[0]["fase"] == "Leitura"
-    assert trace[1]["resultado"] == "12 evento(s) válido(s); 0 descartado(s)."
+        assert trace[1]["resultado"] == (
+        "12 evento(s) válido(s); 0 descartado(s). "
+        "0 inválido(s); 0 duplicado(s)."
+    )
     for rule_id in RULES:
         log = next(x for x in trace if x["fase"] == f"Regra {rule_id}")
         assert log["resultado"] == f"Regra avaliada; {sum(a['rule_id'] == rule_id for a in alerts)} alerta(s) gerado(s)."
@@ -73,7 +76,10 @@ def test_normalization_discards_bad_rows_and_counts(tmp_path):
     parsed=read_events(path,trace=trace)
     assert len(parsed)==1
     assert trace[0]["resultado"]=="2 registro(s) lido(s) do formato JSON."
-    assert trace[1]["resultado"]=="1 evento(s) válido(s); 1 descartado(s)."
+        assert trace[1]["resultado"] == (
+        "1 evento(s) válido(s); 1 descartado(s). "
+        "1 inválido(s); 0 duplicado(s)."
+    )
     assert "secret" not in json.dumps(trace)
 
 
