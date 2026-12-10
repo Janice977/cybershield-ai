@@ -1,0 +1,180 @@
+
+{
+  "schema_version": "1.0",
+  "dataset": "CyberShield AI - Synthetic Detection Evaluation",
+  "dataset_version": "1.0.0",
+  "synthetic": true,
+  "purpose": "Educational and reproducible defensive detection evaluation",
+  "evaluation_unit": "scenario_target_rule",
+  "parameters": {
+    "window_minutes": 10,
+    "fail_threshold": 5,
+    "spray_accounts": 4
+  },
+  "scenarios": [
+    {
+      "id": "BF-001",
+      "rule_id": "CSAI-001",
+      "expected_positive": true,
+      "description": "Simulated brute force activity",
+      "events": [
+        {"timestamp": "2026-01-01T10:00:00Z", "event_type": "login_failed", "src_ip": "192.0.2.10", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:01:00Z", "event_type": "login_failed", "src_ip": "192.0.2.10", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:02:00Z", "event_type": "login_failed", "src_ip": "192.0.2.10", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:03:00Z", "event_type": "login_failed", "src_ip": "192.0.2.10", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:04:00Z", "event_type": "login_failed", "src_ip": "192.0.2.10", "username": "demo-user"}
+      ]
+    },
+    {
+      "id": "BF-002",
+      "rule_id": "CSAI-001",
+      "expected_positive": false,
+      "description": "Legitimate user with occasional authentication failures",
+      "events": [
+        {"timestamp": "2026-01-01T10:00:00Z", "event_type": "login_failed", "src_ip": "192.0.2.20", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:01:00Z", "event_type": "login_success", "src_ip": "192.0.2.20", "username": "demo-user"}
+      ]
+    },
+    {
+      "id": "BF-003",
+      "rule_id": "CSAI-001",
+      "expected_positive": false,
+      "description": "Legitimate repeated failures caused by outdated credentials",
+      "events": [
+        {"timestamp": "2026-01-01T10:00:00Z", "event_type": "login_failed", "src_ip": "192.0.2.30", "username": "demo-service"},
+        {"timestamp": "2026-01-01T10:01:00Z", "event_type": "login_failed", "src_ip": "192.0.2.30", "username": "demo-service"},
+        {"timestamp": "2026-01-01T10:02:00Z", "event_type": "login_failed", "src_ip": "192.0.2.30", "username": "demo-service"},
+        {"timestamp": "2026-01-01T10:03:00Z", "event_type": "login_failed", "src_ip": "192.0.2.30", "username": "demo-service"},
+        {"timestamp": "2026-01-01T10:04:00Z", "event_type": "login_failed", "src_ip": "192.0.2.30", "username": "demo-service"}
+      ]
+    },
+    {
+      "id": "BF-004",
+      "rule_id": "CSAI-001",
+      "expected_positive": true,
+      "description": "Simulated malicious authentication activity with limited observed evidence",
+      "events": [
+        {"timestamp": "2026-01-01T10:00:00Z", "event_type": "login_failed", "src_ip": "192.0.2.40", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:01:00Z", "event_type": "login_failed", "src_ip": "192.0.2.40", "username": "demo-user"},
+        {"timestamp": "2026-01-01T10:02:00Z", "event_type": "login_failed", "src_ip": "192.0.2.40", "username": "demo-user"}
+      ]
+    },
+    {
+      "id": "PS-001",
+      "rule_id": "CSAI-002",
+      "expected_positive": true,
+      "description": "Simulated password spraying activity",
+      "events": [
+        {"timestamp": "2026-01-01T11:00:00Z", "event_type": "login_failed", "src_ip": "198.51.100.10", "username": "demo-a"},
+        {"timestamp": "2026-01-01T11:01:00Z", "event_type": "login_failed", "src_ip": "198.51.100.10", "username": "demo-b"},
+        {"timestamp": "2026-01-01T11:02:00Z", "event_type": "login_failed", "src_ip": "198.51.100.10", "username": "demo-c"},
+        {"timestamp": "2026-01-01T11:03:00Z", "event_type": "login_failed", "src_ip": "198.51.100.10", "username": "demo-d"}
+      ]
+    },
+    {
+      "id": "PS-002",
+      "rule_id": "CSAI-002",
+      "expected_positive": false,
+      "description": "Repeated failures involving one legitimate account",
+      "events": [
+        {"timestamp": "2026-01-01T11:00:00Z", "event_type": "login_failed", "src_ip": "198.51.100.20", "username": "demo-a"},
+        {"timestamp": "2026-01-01T11:01:00Z", "event_type": "login_failed", "src_ip": "198.51.100.20", "username": "demo-a"}
+      ]
+    },
+    {
+      "id": "PS-003",
+      "rule_id": "CSAI-002",
+      "expected_positive": false,
+      "description": "Legitimate users sharing a corporate network address",
+      "events": [
+        {"timestamp": "2026-01-01T11:00:00Z", "event_type": "login_failed", "src_ip": "198.51.100.30", "username": "demo-a"},
+        {"timestamp": "2026-01-01T11:01:00Z", "event_type": "login_failed", "src_ip": "198.51.100.30", "username": "demo-b"},
+        {"timestamp": "2026-01-01T11:02:00Z", "event_type": "login_failed", "src_ip": "198.51.100.30", "username": "demo-c"},
+        {"timestamp": "2026-01-01T11:03:00Z", "event_type": "login_failed", "src_ip": "198.51.100.30", "username": "demo-d"}
+      ]
+    },
+    {
+      "id": "PS-004",
+      "rule_id": "CSAI-002",
+      "expected_positive": true,
+      "description": "Simulated password spraying with incomplete telemetry",
+      "events": [
+        {"timestamp": "2026-01-01T11:00:00Z", "event_type": "login_failed", "src_ip": "198.51.100.40", "username": "demo-a"},
+        {"timestamp": "2026-01-01T11:01:00Z", "event_type": "login_failed", "src_ip": "198.51.100.40", "username": "demo-b"},
+        {"timestamp": "2026-01-01T11:02:00Z", "event_type": "login_failed", "src_ip": "198.51.100.40", "username": "demo-c"}
+      ]
+    },
+    {
+      "id": "OT-001",
+      "rule_id": "CSAI-003",
+      "expected_positive": true,
+      "description": "Simulated unauthorized OT parameter change",
+      "events": [
+        {"timestamp": "2026-01-01T12:00:00Z", "event_type": "ot_setpoint_change", "asset": "ot-demo-01", "value": "synthetic-change", "authorized": "false"}
+      ]
+    },
+    {
+      "id": "OT-002",
+      "rule_id": "CSAI-003",
+      "expected_positive": false,
+      "description": "Authorized OT maintenance activity",
+      "events": [
+        {"timestamp": "2026-01-01T12:00:00Z", "event_type": "ot_setpoint_change", "asset": "ot-demo-02", "value": "synthetic-change", "authorized": "true"}
+      ]
+    },
+    {
+      "id": "OT-003",
+      "rule_id": "CSAI-003",
+      "expected_positive": false,
+      "description": "Authorized maintenance incorrectly labeled by telemetry",
+      "events": [
+        {"timestamp": "2026-01-01T12:00:00Z", "event_type": "ot_setpoint_change", "asset": "ot-demo-03", "value": "synthetic-change", "authorized": "false"}
+      ]
+    },
+    {
+      "id": "OT-004",
+      "rule_id": "CSAI-003",
+      "expected_positive": true,
+      "description": "Unauthorized change with missing authorization metadata",
+      "events": [
+        {"timestamp": "2026-01-01T12:00:00Z", "event_type": "ot_setpoint_change", "asset": "ot-demo-04", "value": "synthetic-change"}
+      ]
+    },
+    {
+      "id": "MW-001",
+      "rule_id": "CSAI-004",
+      "expected_positive": true,
+      "description": "Simulated malware incident reported by endpoint telemetry",
+      "events": [
+        {"timestamp": "2026-01-01T13:00:00Z", "event_type": "malware_detected", "asset": "endpoint-demo-01"}
+      ]
+    },
+    {
+      "id": "MW-002",
+      "rule_id": "CSAI-004",
+      "expected_positive": false,
+      "description": "Legitimate endpoint activity",
+      "events": [
+        {"timestamp": "2026-01-01T13:00:00Z", "event_type": "process_started", "asset": "endpoint-demo-02"}
+      ]
+    },
+    {
+      "id": "MW-003",
+      "rule_id": "CSAI-004",
+      "expected_positive": false,
+      "description": "Benign activity incorrectly reported as malware",
+      "events": [
+        {"timestamp": "2026-01-01T13:00:00Z", "event_type": "malware_detected", "asset": "endpoint-demo-03"}
+      ]
+    },
+    {
+      "id": "MW-004",
+      "rule_id": "CSAI-004",
+      "expected_positive": true,
+      "description": "Simulated malware incident without a corresponding detection report",
+      "events": [
+        {"timestamp": "2026-01-01T13:00:00Z", "event_type": "process_started", "asset": "endpoint-demo-04"}
+      ]
+    }
+  ]
+}
