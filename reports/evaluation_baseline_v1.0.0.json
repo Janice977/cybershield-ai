@@ -1,0 +1,239 @@
+{
+  "dataset": "CyberShield AI - Synthetic Detection Evaluation",
+  "dataset_sha256": "21a649fece5acdd931d4170c758d957140d4fb8d8e0d6a07a83d0fe787597c37",
+  "dataset_version": "1.0.0",
+  "engine_version": "3.3.0",
+  "evaluation_unit": "scenario_target_rule",
+  "overall": {
+    "accuracy": 0.5,
+    "f1_score": 0.5,
+    "fn": 4,
+    "fnr": 0.5,
+    "fp": 4,
+    "fpr": 0.5,
+    "precision": 0.5,
+    "recall": 0.5,
+    "tn": 4,
+    "tp": 4
+  },
+  "parameters": {
+    "fail_threshold": 5,
+    "spray_accounts": 4,
+    "window_minutes": 10
+  },
+  "per_rule": {
+    "CSAI-001": {
+      "accuracy": 0.5,
+      "f1_score": 0.5,
+      "fn": 1,
+      "fnr": 0.5,
+      "fp": 1,
+      "fpr": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "tn": 1,
+      "tp": 1
+    },
+    "CSAI-002": {
+      "accuracy": 0.5,
+      "f1_score": 0.5,
+      "fn": 1,
+      "fnr": 0.5,
+      "fp": 1,
+      "fpr": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "tn": 1,
+      "tp": 1
+    },
+    "CSAI-003": {
+      "accuracy": 0.5,
+      "f1_score": 0.5,
+      "fn": 1,
+      "fnr": 0.5,
+      "fp": 1,
+      "fpr": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "tn": 1,
+      "tp": 1
+    },
+    "CSAI-004": {
+      "accuracy": 0.5,
+      "f1_score": 0.5,
+      "fn": 1,
+      "fnr": 0.5,
+      "fp": 1,
+      "fpr": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "tn": 1,
+      "tp": 1
+    }
+  },
+  "report_schema_version": "1.0",
+  "scenario_count": 16,
+  "scenarios": [
+    {
+      "duplicate_count": 0,
+      "event_count": 5,
+      "expected_positive": true,
+      "id": "BF-001",
+      "outcome": "TP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-001",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 2,
+      "expected_positive": false,
+      "id": "BF-002",
+      "outcome": "TN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-001",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 5,
+      "expected_positive": false,
+      "id": "BF-003",
+      "outcome": "FP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-001",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 3,
+      "expected_positive": true,
+      "id": "BF-004",
+      "outcome": "FN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-001",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 4,
+      "expected_positive": true,
+      "id": "PS-001",
+      "outcome": "TP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-002",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 2,
+      "expected_positive": false,
+      "id": "PS-002",
+      "outcome": "TN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-002",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 4,
+      "expected_positive": false,
+      "id": "PS-003",
+      "outcome": "FP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-002",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 3,
+      "expected_positive": true,
+      "id": "PS-004",
+      "outcome": "FN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-002",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": true,
+      "id": "OT-001",
+      "outcome": "TP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-003",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": false,
+      "id": "OT-002",
+      "outcome": "TN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-003",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": false,
+      "id": "OT-003",
+      "outcome": "FP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-003",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": true,
+      "id": "OT-004",
+      "outcome": "FN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-003",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": true,
+      "id": "MW-001",
+      "outcome": "TP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-004",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": false,
+      "id": "MW-002",
+      "outcome": "TN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-004",
+      "target_alert_count": 0
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": false,
+      "id": "MW-003",
+      "outcome": "FP",
+      "predicted_positive": true,
+      "rule_id": "CSAI-004",
+      "target_alert_count": 1
+    },
+    {
+      "duplicate_count": 0,
+      "event_count": 1,
+      "expected_positive": true,
+      "id": "MW-004",
+      "outcome": "FN",
+      "predicted_positive": false,
+      "rule_id": "CSAI-004",
+      "target_alert_count": 0
+    }
+  ],
+  "synthetic": true
+}
