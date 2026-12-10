@@ -1,0 +1,98 @@
+
+name: Analise estatica de seguranca - Bandit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  bandit:
+    name: Bandit SAST
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Bandit
+        run: |
+          python -m pip install bandit==1.9.4
+          bandit --version
+
+      - name: Generate complete security report
+        run: |
+          bandit -r src app.py \
+            --ignore-nosec \
+            --exit-zero \
+            -f json \
+            -o "$RUNNER_TEMP/bandit-report.json"
+
+      - name: Validate security findings
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          path = Path(os.environ["RUNNER_TEMP"]) / "bandit-report.json"
+          report = json.loads(path.read_text(encoding="utf-8"))
+
+          findings = report["results"]
+          errors = report["errors"]
+
+          print("CyberShield AI - Bandit SAST")
+          print(f"Total findings: {len(findings)}")
+          print(f"Scan errors: {len(errors)}")
+
+          for severity in ("LOW", "MEDIUM", "HIGH"):
+              count = sum(
+                  item["issue_severity"] == severity
+                  for item in findings
+              )
+              print(f"{severity}: {count}")
+
+          blocking = [
+              item for item in findings
+              if item["issue_severity"] in ("MEDIUM", "HIGH")
+          ]
+
+          for item in blocking:
+              print(
+                  f"{item['filename']}:{item['line_number']} "
+                  f"{item['test_id']} "
+                  f"{item['issue_severity']}"
+              )
+
+          if errors:
+              raise SystemExit("Security scan incomplete.")
+
+          if blocking:
+              raise SystemExit("Security findings require review.")
+
+          print("Security gate passed.")
+          PY
+
+      - name: Upload Bandit security report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybershield-bandit-${{ github.sha }}
+          path: ${{ runner.temp }}/bandit-report.json
+          if-no-files-found: error
+          retention-days: 30
