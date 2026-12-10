@@ -1,0 +1,55 @@
+
+name: Avaliacao cientifica do CyberShield AI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  evaluation:
+    name: Avaliacao de deteccao
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate scientific evaluation report
+        run: |
+          python -m src.evaluation_report
+
+      - name: Verify report reproducibility
+        run: |
+          python -m src.evaluation_report \
+            --output "$RUNNER_TEMP/evaluation_repeat.json"
+
+          cmp reports/evaluation_results.json \
+            "$RUNNER_TEMP/evaluation_repeat.json"
+
+      - name: Display evaluation results
+        run: |
+          cat reports/evaluation_results.json
+
+      - name: Upload scientific evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybershield-evaluation-${{ github.sha }}
+          path: reports/evaluation_results.json
+          if-no-files-found: error
+          retention-days: 30
