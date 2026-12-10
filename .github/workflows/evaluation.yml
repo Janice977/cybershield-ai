@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Configure Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -47,7 +47,7 @@ jobs:
           cat reports/evaluation_results.json
 
       - name: Upload scientific evaluation report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: cybershield-evaluation-${{ github.sha }}
           path: reports/evaluation_results.json
