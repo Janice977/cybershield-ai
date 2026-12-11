@@ -1,4 +1,3 @@
-
 # 🛡️ CyberShield AI — Technology Roadmap
 
 **Strategic & Technology Roadmap 2027–2030**
@@ -27,9 +26,9 @@ responsabilidade tecnológica e colaboração acadêmica.
 - Desenvolvimento Open Source.
 - Colaboração acadêmica e profissional.
 
-## 2. Versão atual — v3.3.0 Community
+## 2. Referência funcional — v3.3.0 Community
 
-**Status: disponível na demonstração validada.**
+**Status: demonstração validada antes do lançamento da v3.4.0.**
 
 ### Funcionalidades existentes
 
@@ -68,7 +67,8 @@ de eficácia em ambientes de produção.
 
 ## 3. v3.4.0 — Security, Governance & Quality Foundation
 
-**Status: em preparação para lançamento.**
+**Status: candidata a lançamento — controles pré-lançamento aprovados nas
+execuções registradas; integração e publicação oficial ainda pendentes.**
 
 ### 3.1. Engenharia e qualidade de software
 
@@ -103,6 +103,8 @@ de eficácia em ambientes de produção.
 - [x] Atualização das versões das GitHub Actions.
 - [x] Aplicação de permissões restritas nos workflows.
 - [x] Preservação das restrições de upload público.
+- [x] Auditoria manual de dependências com pip-audit na branch de lançamento
+  (execução #9, commit `3bc9037`).
 
 ### 3.4. Governança e Inteligência Artificial Responsável
 
@@ -122,7 +124,8 @@ concluída desta versão.
 
 ### 3.5. Evidências técnicas pré-lançamento
 
-Resultados registrados em 10/12/2026:
+Resultados históricos registrados em 10/12/2026, no commit `c92c106`
+(testes #59, Bandit #14 e avaliação científica #20):
 
 | Indicador | Resultado |
 |---|---:|
@@ -144,32 +147,66 @@ Resultados registrados em 10/12/2026:
 As 140 execuções correspondem a 70 testes executados
 em duas versões do Python.
 
-Os resultados de segurança referem-se ao escopo
-analisado pelo Bandit na execução registrada,
-não à ausência absoluta de vulnerabilidades.
+Em 11/12/2026, o PR #24 apresentou quatro checks aprovados após o commit
+`4e56477`, sem conflitos com a branch main.
+
+| Controle | Resultado registrado |
+|---|---|
+| Testes Python 3.11 | Aprovado |
+| Testes Python 3.12 | Aprovado |
+| Bandit SAST | Aprovado |
+| Avaliação científica | Aprovado |
+| Auditoria manual de dependências #9 | Aprovado — nenhuma vulnerabilidade conhecida encontrada |
+
+Referências: [PR #24](https://github.com/Janice977/cybershield-ai/pull/24) e
+[auditoria #9](https://github.com/Janice977/cybershield-ai/actions/runs/48845927951).
+A auditoria #9 executou `python -m pip_audit -r requirements.txt` no commit
+`3bc9037` e retornou `No known vulnerabilities found`. Esse commit antecede
+as atualizações documentais do CHANGELOG.
+
+Os resultados do Bandit e do pip-audit se limitam ao escopo, ambiente e
+momento das respectivas execuções. Não garantem ausência absoluta de
+vulnerabilidades nem certificação de segurança. A aprovação dos testes
+não demonstra cobertura integral do código.
 
 ### 3.6. Baseline científica
 
 Dataset experimental: v1.0.0.
 
-Motor de referência: v3.3.0.
+Motor de referência: v3.3.0. Motor de pré-lançamento: v3.4.0 (avaliação #28).
+Unidade de avaliação: cenário e respectiva regra-alvo.
+Parâmetros: janela de 10 minutos, limiar de 5 falhas e 4 contas por origem.
 
-| Métrica | Resultado |
-|---|---:|
-| Verdadeiros positivos | 4 |
-| Verdadeiros negativos | 4 |
-| Falsos positivos | 4 |
-| Falsos negativos | 4 |
-| Accuracy | 50% |
-| Precision | 50% |
-| Recall | 50% |
-| F1-Score | 50% |
-| Taxa de falsos positivos | 50% |
-| Taxa de falsos negativos | 50% |
+| Métrica | v3.3.0 | v3.4.0 |
+|---|---:|---:|
+| Verdadeiros positivos | 4 | 4 |
+| Verdadeiros negativos | 4 | 4 |
+| Falsos positivos | 4 | 4 |
+| Falsos negativos | 4 | 4 |
+| Accuracy | 50% | 50% |
+| Precision | 50% | 50% |
+| Recall | 50% | 50% |
+| F1-Score | 50% | 50% |
+| Taxa de falsos positivos | 50% | 50% |
+| Taxa de falsos negativos | 50% | 50% |
 
-A avaliação utiliza cenários sintéticos intencionalmente
-desafiadores, incluindo atividades legítimas semelhantes
-a ataques, telemetria incompleta e informações incorretas.
+SHA-256 do dataset v1.0.0:
+
+```text
+21a649fece5acdd931d4170c758d957140d4fb8d8e0d6a07a83d0fe787597c37
+```
+
+A comparação dos arquivos JSON da baseline e da avaliação #28 confirmou
+identidade byte a byte após normalizar exclusivamente `engine_version` em
+memória, preservando os resultados dos 16 cenários e das quatro regras.
+O dataset recebido também teve seu SHA-256 recalculado e confirmado.
+Nenhum arquivo de evidência original foi modificado. Essa comparação não
+representa nova execução independente do motor.
+
+A avaliação utiliza cenários sintéticos intencionalmente desafiadores,
+construídos com conhecimento das regras, incluindo atividades legítimas
+semelhantes a ataques, telemetria incompleta e informações incorretas.
+Não constitui amostra independente ou representativa de ambientes reais.
 
 A baseline estabelece uma referência histórica
 para experimentos futuros.
@@ -177,8 +214,8 @@ para experimentos futuros.
 Os resultados não constituem estimativas
 generalizáveis de eficácia operacional.
 
-A avaliação contempla o motor de regras,
-não o desempenho do Isolation Forest.
+A avaliação contempla a regra-alvo de cada cenário, não o desempenho
+do Isolation Forest nem todos os efeitos entre regras.
 
 A baseline original deverá permanecer preservada.
 Novas avaliações deverão utilizar relatórios
@@ -188,6 +225,8 @@ e datasets devidamente identificados e versionados.
 
 | Documento | Finalidade |
 |---|---|
+| [README](../README.md) | Apresentação e instruções de uso |
+| [CHANGELOG](../CHANGELOG.md) | Histórico das alterações e evidências |
 | [Master Plan](../MASTER_PLAN.md) | Planejamento estratégico |
 | [Scientific Evaluation](EVALUATION.md) | Metodologia experimental |
 | [Model Card](MODEL_CARD.md) | Transparência da IA |
@@ -203,15 +242,20 @@ e datasets devidamente identificados e versionados.
 - [x] Validação da exportação do histórico de processamento.
 - [x] Inspeção dos alertas e das pontuações experimentais.
 - [x] Atualização do README.md na branch de lançamento.
-- [ ] Revisão final da documentação e dos avisos dos workflows.
-- [ ] Criação do CHANGELOG.md.
-- [ ] Revisão dos textos da interface Streamlit.
-- [ ] Atualização do versionamento para v3.4.0.
-- [ ] Execução final dos testes e controles de segurança.
-- [ ] Revisão da avaliação científica após o versionamento.
-- [ ] Integração da branch de lançamento.
+- [x] Criação e atualização do CHANGELOG.md na branch de lançamento.
+- [x] Revisão dos textos da interface Streamlit.
+- [x] Atualização do versionamento para v3.4.0.
+- [x] Correção do teste de versionamento.
+- [x] Aprovação dos quatro checks no PR #24 após o commit `4e56477`.
+- [x] Revisão da avaliação científica #28 após o versionamento.
+- [x] Comparação integral dos relatórios científicos recebidos com a baseline.
+- [x] Auditoria de dependências #9 aprovada no commit `3bc9037`.
+- [ ] Revisão final do README, CHANGELOG e avisos dos workflows.
+- [ ] Confirmação dos checks no último commit antes da integração.
+- [ ] Integração da branch de lançamento por meio do PR #24.
+- [ ] Criação da tag v3.4.0 no commit de lançamento.
 - [ ] Publicação da Release v3.4.0.
-- [ ] Validação da demonstração após o lançamento.
+- [ ] Validação funcional da demonstração Streamlit v3.4.0 após o lançamento.
 
 A versão será considerada lançada somente após
 a publicação oficial da Release correspondente.
@@ -498,4 +542,4 @@ Defesa inteligente. IA responsável. Governança confiável.
 
 **Licença:** MIT
 
-**Última atualização:** 10/12/2026
+**Última atualização:** 11/12/2026 (revisão pré-lançamento)
