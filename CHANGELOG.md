@@ -1,30 +1,26 @@
-
 # 🛡️ CyberShield AI — Changelog
 
 **Version History & Technical Evolution**
 
-Este documento registra as principais alterações,
-melhorias, correções, controles de segurança e entregas
-de governança do CyberShield AI Community.
+Este documento registra as principais alterações, melhorias, correções,
+controles de segurança e entregas de governança do CyberShield AI Community.
 
-O projeto adota os princípios de versionamento semântico
-(Semantic Versioning) e mantém um histórico transparente
-de sua evolução tecnológica.
+O projeto adota os princípios de versionamento semântico (Semantic Versioning)
+e mantém um histórico transparente de sua evolução tecnológica.
 
-Referências:
-
-- https://keepachangelog.com/en/1.1.0/
-- https://semver.org/
+Referências: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e
+[Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### v3.4.0 — Security, Governance & Quality Foundation
+Nenhuma alteração posterior à versão 3.4.0 registrada neste documento.
 
-**Status:** Em preparação para lançamento.
+## [3.4.0] — Security, Governance & Quality Foundation
 
-Esta versão consolida os fundamentos de segurança,
-qualidade de software, pesquisa científica,
-rastreabilidade e governança de inteligência artificial.
+**Status:** candidata a lançamento. Release oficial ainda não publicada.
+
+Esta versão consolida os fundamentos de segurança, qualidade de software,
+pesquisa experimental, rastreabilidade e governança de inteligência artificial.
 
 ### Added — Adicionado
 
@@ -40,29 +36,23 @@ rastreabilidade e governança de inteligência artificial.
 
 #### Avaliação científica
 
-- Módulo de cálculo de métricas de detecção.
-- Matriz de confusão.
-- Cálculo de Accuracy.
-- Cálculo de Precision.
-- Cálculo de Recall.
-- Cálculo de F1-Score.
-- Cálculo da taxa de falsos positivos.
-- Cálculo da taxa de falsos negativos.
+- Módulo de cálculo de métricas de detecção: matriz de confusão, Accuracy,
+  Precision, Recall, F1-Score e taxas de falsos positivos e negativos.
 - Dataset sintético rotulado e versionado.
-- Avaliação individual por regra de detecção.
-- Avaliação experimental por cenário.
+- Avaliação experimental por cenário e respectiva regra-alvo.
+- Resultados agregados e individuais por regra.
 - Geração automatizada de relatórios JSON.
 - Registro SHA-256 do dataset.
-- Verificação automatizada da reprodutibilidade.
-- Preservação da baseline científica v1.0.0.
+- Verificação automatizada da reprodutibilidade no mesmo ambiente.
+- Preservação da baseline científica do dataset v1.0.0.
 - Workflow de avaliação científica no GitHub Actions.
 
 #### Segurança e DevSecOps
 
 - Análise estática de segurança com Bandit SAST.
 - Critérios automatizados de segurança.
-- Geração de relatórios de análise estática.
-- Preservação dos relatórios como artefatos do workflow.
+- Geração de relatórios de análise estática e disponibilização como artefatos
+  do workflow, sujeitos ao período de retenção configurado.
 
 #### Governança e IA responsável
 
@@ -72,6 +62,7 @@ rastreabilidade e governança de inteligência artificial.
 - Política de Inteligência Artificial Responsável.
 - Documentação da metodologia de avaliação científica.
 - Critérios de transparência e integridade científica.
+- Seções de governança e baseline experimental na interface Streamlit.
 
 ### Changed — Alterado
 
@@ -79,40 +70,41 @@ rastreabilidade e governança de inteligência artificial.
 - Aprimoramento da rastreabilidade do processamento.
 - Diferenciação entre registros inválidos e duplicados.
 - Atualização das versões das GitHub Actions.
-- Revisão das permissões dos workflows.
-- Revisão das automações de qualidade e segurança.
+- Revisão das permissões e automações de qualidade e segurança.
 - Atualização da documentação principal README.md.
 - Atualização do planejamento tecnológico ROADMAP.md.
 - Ampliação da documentação sobre limitações da IA.
 - Fortalecimento dos princípios de supervisão humana.
+- Atualização dos avisos de privacidade e dos links de governança na interface.
+- Substituição das referências à avaliação v2.2 na interface por informações
+  sobre a baseline histórica do dataset v1.0.0.
+- Atualização do versionamento centralizado em `src/version.py` para 3.4.0.
+- Atualização da asserção de versão em `tests/test_processing_trace.py`.
 
 ### Fixed — Corrigido
 
 - Instabilidade dos identificadores de alertas.
-- Inconsistências identificadas durante os testes
-  de correlação de eventos.
-- Tratamento de registros duplicados idênticos,
-  preservando registros conflitantes.
-- Contabilização de registros descartados no histórico
-  de processamento.
-- Problemas identificados durante a ampliação
-  dos testes automatizados.
+- Inconsistências identificadas durante os testes de correlação de eventos.
+- Tratamento de registros duplicados idênticos, preservando registros
+  conflitantes e registros sem identificadores adequados à deduplicação.
+- Contabilização de registros descartados no histórico de processamento.
+- Incompatibilidade da asserção de versão após o versionamento para 3.4.0,
+  sem remover a verificação explícita da versão.
 
 ### Security — Segurança
 
-- Implementação de análise estática com Bandit.
-- Bloqueio do workflow diante de ocorrências
-  de severidade média ou alta.
-- Verificação de erros durante a análise estática.
-- Manutenção da auditoria automatizada de dependências.
+- Gate do Bandit com falha em caso de ocorrências de severidade média ou alta
+  ou erros de análise.
+- Manutenção da auditoria automatizada de dependências com pip-audit.
 - Permissões restritas nas automações.
-- Preservação das restrições de upload público.
-- Orientações de proteção de dados e privacidade.
+- Preservação das restrições de upload na demonstração pública.
+- Orientações de proteção de dados e privacidade, incluindo cuidados com
+  identificadores e evidências nos relatórios completos exportados.
 - Documentação dos riscos associados ao modelo de IA.
 
-## Evidências técnicas pré-lançamento
+### Evidências técnicas pré-lançamento
 
-Resultados registrados em 10/12/2026.
+Resultados históricos registrados em 10/12/2026, no commit `c92c106`:
 
 | Indicador | Resultado |
 |---|---:|
@@ -129,58 +121,84 @@ Resultados registrados em 10/12/2026.
 | Riscos documentados | 20 |
 | Controles registrados | 20 |
 
-Referência técnica:
+Referências históricas: workflow de testes #59, Bandit #14 e avaliação
+científica #20. As 140 execuções correspondem a 70 testes executados em duas
+versões do Python, não a 140 testes distintos.
 
-- Commit: c92c106
-- Workflow de testes: execução #59
-- Workflow Bandit: execução #14
-- Workflow de avaliação científica: execução #20
+Na revisão de 11/12/2026 do [PR #24](https://github.com/Janice977/cybershield-ai/pull/24),
+os quatro checks foram aprovados após o commit `3bc9037`:
 
-As 140 execuções correspondem a 70 testes executados
-em duas versões do Python.
+| Controle | Resultado |
+|---|---|
+| Testes Python 3.11 | Aprovado |
+| Testes Python 3.12 | Aprovado |
+| Bandit SAST | Aprovado |
+| Avaliação científica | Aprovado |
 
-Os resultados referem-se às execuções indicadas,
-anteriores à publicação da versão 3.4.0.
+A auditoria manual de dependências #9 foi solicitada na branch
+`release/v3.4.0`; seu resultado ainda não foi confirmado nesta revisão.
 
-A ausência de ocorrências no Bandit não garante
-ausência absoluta de vulnerabilidades.
+A aprovação dos testes não demonstra cobertura integral do código. Os
+resultados do Bandit referem-se ao escopo analisado e não garantem ausência
+absoluta de vulnerabilidades.
 
-## Baseline científica preservada
+### Baseline científica preservada
 
-Dataset experimental: v1.0.0.
+- Dataset experimental: v1.0.0.
+- Motor de referência histórico: v3.3.0.
+- Motor da avaliação de pré-lançamento: v3.4.0 (workflow #28).
+- Unidade de avaliação: cenário e respectiva regra-alvo.
+- Parâmetros: janela de 10 minutos, limiar de 5 falhas e 4 contas por origem.
 
-Motor de referência: v3.3.0.
+| Métrica | v3.3.0 | v3.4.0 |
+|---|---:|---:|
+| Verdadeiros positivos | 4 | 4 |
+| Verdadeiros negativos | 4 | 4 |
+| Falsos positivos | 4 | 4 |
+| Falsos negativos | 4 | 4 |
+| Accuracy | 50% | 50% |
+| Precision | 50% | 50% |
+| Recall | 50% | 50% |
+| F1-Score | 50% | 50% |
+| Taxa de falsos positivos | 50% | 50% |
+| Taxa de falsos negativos | 50% | 50% |
 
-Unidade de avaliação: cenário e respectiva regra-alvo.
+SHA-256 do dataset, conferido sobre o arquivo recebido:
 
-| Métrica | Resultado |
-|---|---:|
-| Verdadeiros positivos | 4 |
-| Verdadeiros negativos | 4 |
-| Falsos positivos | 4 |
-| Falsos negativos | 4 |
-| Accuracy | 50% |
-| Precision | 50% |
-| Recall | 50% |
-| F1-Score | 50% |
-| Taxa de falsos positivos | 50% |
-| Taxa de falsos negativos | 50% |
+```text
+21a649fece5acdd931d4170c758d957140d4fb8d8e0d6a07a83d0fe787597c37
+```
 
-O dataset foi intencionalmente construído com cenários
-sintéticos desafiadores, incluindo telemetria incompleta,
-atividades legítimas semelhantes a ataques
-e informações incorretas.
+SHA-256 do relatório histórico v3.3.0:
 
-Os resultados constituem uma referência experimental,
-não uma estimativa de eficácia em ambientes reais.
+```text
+5fb238a82aefcaa6825060181b1a45cfd8bf349a04f8844ae7d483bfe9e3b49e
+```
 
-A avaliação contempla o motor de regras,
-não o desempenho do Isolation Forest.
+SHA-256 do relatório v3.4.0 recebido da avaliação #28:
 
-A baseline histórica deverá permanecer preservada
-para futuras comparações.
+```text
+967f7a2c649d3dae37cb946004ec5d32c6c84b8e68492a37c18b172d979299fc
+```
 
-## Documentação de referência
+Na comparação dos arquivos recebidos, os relatórios JSON foram idênticos
+byte a byte após normalizar somente o campo `engine_version` em memória.
+Todos os resultados por cenário e por regra foram preservados. Nenhum arquivo
+original foi alterado nessa comparação.
+
+O dataset foi intencionalmente construído com conhecimento das regras,
+incluindo cenários sintéticos desafiadores, telemetria incompleta, atividades
+legítimas semelhantes a ataques e informações incorretas. Não constitui
+uma amostra independente ou representativa de ambientes operacionais.
+
+Os resultados constituem uma referência experimental, não uma estimativa
+de eficácia em ambientes reais. A avaliação contempla a regra-alvo de cada
+cenário, não o desempenho do Isolation Forest nem todos os efeitos entre regras.
+A comparação de relatórios não equivale a uma nova execução independente do motor.
+
+A baseline histórica permanece preservada para futuras comparações.
+
+### Documentação de referência
 
 - [README](README.md)
 - [Master Plan](MASTER_PLAN.md)
@@ -195,14 +213,13 @@ para futuras comparações.
 
 ## [3.3.0] — Community
 
-Versão anterior utilizada como referência experimental
-e funcional durante a preparação da versão 3.4.0.
+Versão anterior utilizada como referência experimental e funcional durante
+a preparação da versão 3.4.0.
 
 ### Funcionalidades de referência
 
 - Motor de detecção de eventos baseado em regras.
-- Detecção de possíveis ataques de força bruta.
-- Detecção de possíveis ataques de Password Spraying.
+- Detecção de possíveis ataques de força bruta e Password Spraying.
 - Identificação de alterações suspeitas em ambientes OT.
 - Processamento de notificações de malware.
 - Pontuação experimental de anomalias com Isolation Forest.
@@ -226,17 +243,14 @@ e funcional durante a preparação da versão 3.4.0.
 | Orientações de triagem | 4 |
 | Etapas de processamento | 11 |
 
-Resultados observados na demonstração sintética
-durante a revisão pré-lançamento da versão 3.4.0.
-
-Esses resultados não representam validação operacional
-em ambientes de produção.
+Resultados observados na demonstração sintética v3.3.0 durante a revisão
+pré-lançamento da versão 3.4.0. Esses resultados não representam validação
+operacional em ambientes de produção.
 
 ## Versões anteriores
 
-O histórico das versões anteriores permanece disponível
-nos commits, notebooks, tags e releases existentes
-no repositório, conforme sua disponibilidade.
+O histórico das versões anteriores permanece disponível nos commits, notebooks,
+tags e releases existentes no repositório, conforme sua disponibilidade.
 
 - [Histórico de commits](https://github.com/Janice977/cybershield-ai/commits/main/)
 - [GitHub Releases](https://github.com/Janice977/cybershield-ai/releases)
@@ -248,7 +262,7 @@ no repositório, conforme sua disponibilidade.
 - Inteligência artificial explicável.
 - Avaliação independente do Isolation Forest.
 - Aprimoramento da qualidade da detecção.
-- Redução de falsos positivos e negativos.
+- Investigação e redução de falsos positivos e negativos.
 - Enriquecimento contextual dos alertas.
 - Revisão do mapeamento MITRE ATT&CK.
 - Exportação de relatórios CSV.
@@ -270,24 +284,20 @@ no repositório, conforme sua disponibilidade.
 - Respostas fundamentadas em evidências.
 - Guardrails e governança de IA generativa.
 
-As funcionalidades planejadas estão sujeitas
-à avaliação técnica, disponibilidade de recursos,
-testes e revisão de riscos.
+As funcionalidades planejadas estão sujeitas à avaliação técnica,
+disponibilidade de recursos, testes e revisão de riscos.
+Consulte o [Roadmap tecnológico](docs/ROADMAP.md).
 
 ## Compromisso com a transparência
 
-O CyberShield AI mantém o compromisso de:
+O CyberShield AI mantém o compromisso de preservar resultados experimentais,
+documentar alterações relevantes, reconhecer limitações técnicas, não ocultar
+resultados desfavoráveis, distinguir funcionalidades implementadas e planejadas,
+preservar a rastreabilidade das versões e priorizar segurança, privacidade e
+supervisão humana.
 
-- Preservar resultados experimentais.
-- Documentar alterações relevantes.
-- Reconhecer limitações técnicas.
-- Não ocultar resultados desfavoráveis.
-- Distinguir funcionalidades implementadas e planejadas.
-- Preservar a rastreabilidade das versões.
-- Priorizar segurança, privacidade e supervisão humana.
-
-O projeto permanece experimental, educacional,
-colaborativo e exclusivamente defensivo.
+O projeto permanece experimental, educacional, colaborativo e exclusivamente
+defensivo.
 
 ---
 
