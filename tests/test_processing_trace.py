@@ -188,5 +188,6 @@ def test_trace_will_not_write_if_not_requested():
     record_step(None, "Teste", "um passo")
 
 
+
 def test_version_increment():
-    assert VERSION == "3.3.0"
+    assert VERSION == "3.4.0"
