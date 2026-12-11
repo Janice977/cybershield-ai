@@ -1,4 +1,3 @@
-
 # 🛡️ CyberShield AI v3.4.0 — Community
 
 ## Security, Governance & Quality Foundation
@@ -9,10 +8,16 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Version](https://img.shields.io/badge/Version-3.4.0-blue)
 ![Status](https://img.shields.io/badge/Status-Experimental-orange)
-![Tests](https://github.com/Janice977/cybershield-ai/actions/workflows/tests.yml/badge.svg)
 ![Bandit](https://github.com/Janice977/cybershield-ai/actions/workflows/bandit.yml/badge.svg)
 ![Evaluation](https://github.com/Janice977/cybershield-ai/actions/workflows/evaluation.yml/badge.svg)
 ![Dependency Audit](https://github.com/Janice977/cybershield-ai/actions/workflows/dependency-audit.yml/badge.svg)
+
+[Workflows e testes automatizados — GitHub Actions](https://github.com/Janice977/cybershield-ai/actions)
+
+Os badges dos workflows refletem o estado informado pelo GitHub Actions;
+as evidências de pré-lançamento abaixo identificam as execuções verificadas.
+Consulte as [Releases oficiais](https://github.com/Janice977/cybershield-ai/releases)
+para confirmar a publicação e a tag da versão.
 
 ## 🌐 Sobre o projeto
 
@@ -76,10 +81,14 @@ Principais entregas:
 - Automação da avaliação pelo GitHub Actions.
 - Preservação da baseline experimental.
 - Análise estática de segurança com Bandit.
-- Atualização preventiva dos workflows para Node.js 24.
+- Atualização das GitHub Actions para versões que utilizam Node.js 24.
 - Model Card do Isolation Forest.
 - Matriz de gestão de riscos.
 - Política de Inteligência Artificial Responsável.
+- Seções de governança, privacidade e avaliação experimental na interface Streamlit.
+- Versionamento centralizado em `src/version.py` e atualização do teste de versão.
+
+Consulte o [CHANGELOG](CHANGELOG.md) para o histórico completo das alterações.
 
 ## 🔐 Funcionalidades
 
@@ -197,31 +206,47 @@ de avaliação experimental do motor de regras.
 | Positivo | TP = 4 | FN = 4 |
 | Negativo | FP = 4 | TN = 4 |
 
-### Resultados da baseline
+### Comparação com a baseline histórica
 
-| Métrica | Resultado |
-|---|---:|
-| Accuracy | 50% |
-| Precision | 50% |
-| Recall | 50% |
-| F1-Score | 50% |
-| Taxa de falsos positivos | 50% |
-| Taxa de falsos negativos | 50% |
+| Métrica | v3.3.0 | v3.4.0 |
+|---|---:|---:|
+| Verdadeiros positivos | 4 | 4 |
+| Verdadeiros negativos | 4 | 4 |
+| Falsos positivos | 4 | 4 |
+| Falsos negativos | 4 | 4 |
+| Accuracy | 50% | 50% |
+| Precision | 50% | 50% |
+| Recall | 50% | 50% |
+| F1-Score | 50% | 50% |
+| Taxa de falsos positivos | 50% | 50% |
+| Taxa de falsos negativos | 50% | 50% |
 
-Os resultados referem-se à baseline experimental
-original do motor v3.3.0, preservada para comparações
-históricas.
+A baseline original do motor v3.3.0 permanece preservada.
+A avaliação #28 do PR #24, com o motor v3.4.0, manteve os resultados
+experimentais dos 16 cenários e das quatro regras.
+A comparação dos relatórios recebidos confirmou identidade byte a byte
+após normalizar exclusivamente o campo `engine_version` em memória.
+Essa comparação não corresponde a uma nova execução independente do motor.
 
-A base foi intencionalmente construída com cenários
-desafiadores, incluindo telemetria incompleta,
-atividades legítimas semelhantes a ataques
-e informações incorretas.
+O dataset utilizado manteve o SHA-256:
+
+```text
+21a649fece5acdd931d4170c758d957140d4fb8d8e0d6a07a83d0fe787597c37
+```
+
+Parâmetros: janela de 10 minutos, limiar de 5 falhas e 4 contas por origem.
+A unidade de avaliação é o cenário e sua respectiva regra-alvo.
+
+A base foi intencionalmente construída com conhecimento das regras,
+incluindo cenários desafiadores, telemetria incompleta, atividades
+legítimas semelhantes a ataques e informações incorretas.
+Não constitui uma amostra independente ou representativa de ambientes reais.
 
 Os resultados não representam estimativas de eficácia
 em ambientes reais.
 
-A avaliação contempla exclusivamente o motor de regras,
-não o desempenho do Isolation Forest.
+A avaliação contempla a regra-alvo de cada cenário, não o desempenho
+do Isolation Forest nem todos os efeitos entre regras.
 
 O projeto preserva os resultados experimentais,
 inclusive erros e limitações, para orientar melhorias
@@ -270,7 +295,7 @@ de segurança e qualidade ao processo de desenvolvimento.
 
 ### Evidências pré-lançamento
 
-Resultados registrados em 10/12/2026:
+Resultados históricos registrados em 10/12/2026:
 
 | Verificação | Resultado |
 |---|---|
@@ -289,8 +314,31 @@ Referência técnica:
 - Workflow de testes: execução #59
 - Workflow Bandit: execução #14
 
-A auditoria de dependências também foi aprovada
-no Pull Request #20.
+As 140 execuções correspondem a 70 testes executados em duas versões
+do Python, e não a 140 testes distintos.
+
+Em 11/12/2026, o [PR #24](https://github.com/Janice977/cybershield-ai/pull/24)
+apresentou quatro checks aprovados após o commit `ed8a50c`, sem conflitos
+com a branch main.
+
+| Controle pré-lançamento | Resultado registrado |
+|---|---|
+| Testes Python 3.11 | Aprovado |
+| Testes Python 3.12 | Aprovado |
+| Bandit SAST | Aprovado |
+| Avaliação científica | Aprovado |
+| Auditoria manual de dependências #9 | Aprovado |
+
+A [auditoria #9](https://github.com/Janice977/cybershield-ai/actions/runs/48845927951)
+foi executada na branch `release/v3.4.0`, no commit `3bc9037`, com o comando
+`python -m pip_audit -r requirements.txt` e retornou:
+
+```text
+No known vulnerabilities found
+```
+
+O resultado se limita às dependências examinadas, ao ambiente e ao momento
+da execução. As alterações documentais posteriores não constituem nova auditoria.
 
 Os resultados do Bandit referem-se ao escopo
 src/ e app.py na execução indicada.
@@ -393,6 +441,8 @@ Os riscos residuais permanecem pendentes de avaliação.
 | [Scientific Evaluation](docs/EVALUATION.md) | Metodologia experimental |
 | [Master Plan](MASTER_PLAN.md) | Planejamento estratégico |
 | [Roadmap](docs/ROADMAP.md) | Evolução tecnológica |
+| [CHANGELOG](CHANGELOG.md) | Histórico de versões e evidências |
+| [Security Policy](SECURITY.md) | Comunicação de vulnerabilidades |
 
 A documentação não constitui certificação ISO,
 auditoria independente ou declaração formal
@@ -489,7 +539,10 @@ Utilize dados sintéticos para experimentação.
 
 ## 🧪 Executar os testes
 
+No ambiente virtual, instale o Pytest se ainda não estiver disponível:
+
 ```bash
+python -m pip install pytest
 python -m pytest -q
 ```
 
@@ -535,6 +588,7 @@ cybershield-ai/
 ├── requirements.txt
 ├── MASTER_PLAN.md
 ├── README.md
+├── CHANGELOG.md
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
@@ -571,6 +625,7 @@ Consulte:
 
 - [Plano Diretor Estratégico 2027–2030](MASTER_PLAN.md)
 - [Roadmap tecnológico](docs/ROADMAP.md)
+- [Histórico de alterações](CHANGELOG.md)
 
 ## 🤝 Contribua com o projeto
 
