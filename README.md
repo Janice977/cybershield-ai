@@ -15,9 +15,16 @@
 [Workflows e testes automatizados — GitHub Actions](https://github.com/Janice977/cybershield-ai/actions)
 
 Os badges dos workflows refletem o estado informado pelo GitHub Actions;
-as evidências de pré-lançamento abaixo identificam as execuções verificadas.
-Consulte as [Releases oficiais](https://github.com/Janice977/cybershield-ai/releases)
-para confirmar a publicação e a tag da versão.
+as evidências de lançamento abaixo identificam as execuções verificadas.
+
+**Versão 3.4.0 publicada oficialmente em 11/12/2026.**
+
+- [Release oficial v3.4.0](https://github.com/Janice977/cybershield-ai/releases/tag/v3.4.0)
+- [Tag v3.4.0](https://github.com/Janice977/cybershield-ai/tree/v3.4.0)
+- [Commit de lançamento `b02dc4b`](https://github.com/Janice977/cybershield-ai/commit/b02dc4b1d176ad7d0995f4b14982a2fe98b56705), com assinatura verificada pelo GitHub.
+- [Todas as Releases](https://github.com/Janice977/cybershield-ai/releases)
+
+A publicação oficial não implica prontidão para uso em produção.
 
 ## 🌐 Sobre o projeto
 
@@ -57,8 +64,11 @@ a ocorrência de um ataque ou incidente de segurança.
 Não envie dados pessoais, credenciais, informações
 confidenciais ou registros corporativos ao ambiente público.
 
-A versão disponibilizada na demonstração poderá depender
-do estado de atualização da implantação.
+A demonstração v3.4.0 foi conferida em 11/12/2026 após a publicação.
+Na ocasião, foram observados o novo versionamento, as seções de
+governança e avaliação científica e o funcionamento do processamento
+de dados sintéticos. A versão exibida em acessos posteriores depende
+do estado da implantação.
 
 ## 🆕 Versão 3.4.0
 
@@ -293,7 +303,7 @@ de segurança e qualidade ao processo de desenvolvimento.
 | Avaliação automatizada | Reprodutibilidade científica |
 | Pull requests | Revisão e rastreabilidade de alterações |
 
-### Evidências pré-lançamento
+### Evidências técnicas de lançamento
 
 Resultados históricos registrados em 10/12/2026:
 
@@ -318,8 +328,8 @@ As 140 execuções correspondem a 70 testes executados em duas versões
 do Python, e não a 140 testes distintos.
 
 Em 11/12/2026, o [PR #24](https://github.com/Janice977/cybershield-ai/pull/24)
-apresentou quatro checks aprovados após o commit `ed8a50c`, sem conflitos
-com a branch main.
+apresentou quatro checks aprovados após o commit `ed8a50c` e novamente
+no commit final `83f6ab1`, sem conflitos com a branch main.
 
 | Controle pré-lançamento | Resultado registrado |
 |---|---|
@@ -340,6 +350,20 @@ No known vulnerabilities found
 O resultado se limita às dependências examinadas, ao ambiente e ao momento
 da execução. As alterações documentais posteriores não constituem nova auditoria.
 
+Após a integração do PR #24, os seguintes workflows foram aprovados
+em 11/12/2026 no commit de lançamento `b02dc4b`:
+
+| Workflow | Execução | Resultado |
+|---|---:|---|
+| Testes Python 3.11 e 3.12 | 73 | Aprovado |
+| Bandit SAST | 28 | Aprovado |
+| Avaliação científica | 34 | Aprovado |
+
+[Histórico das execuções da branch main](https://github.com/Janice977/cybershield-ai/actions?query=branch%3Amain).
+
+A auditoria de dependências acima é pré-merge, não uma nova execução
+no commit de lançamento.
+
 Os resultados do Bandit referem-se ao escopo
 src/ e app.py na execução indicada.
 
@@ -355,7 +379,7 @@ ausência absoluta de vulnerabilidades.
 A aplicação registra as etapas efetivamente executadas
 durante o processamento dos dados.
 
-Na demonstração validada da versão 3.3.0:
+Na demonstração sintética validada da versão 3.4.0:
 
 1. Leitura dos registros.
 2. Validação dos eventos.
@@ -383,8 +407,9 @@ conter identificadores provenientes dos dados de entrada.
 
 ## 📊 Demonstração funcional
 
-Resultados observados na validação pré-lançamento
-da interface Streamlit v3.3.0:
+Resultados observados na demonstração Streamlit v3.4.0 em 11/12/2026,
+após a publicação oficial. As contagens abaixo são consistentes com
+as observadas anteriormente na demonstração v3.3.0.
 
 | Indicador | Resultado |
 |---|---:|
@@ -394,13 +419,31 @@ da interface Streamlit v3.3.0:
 | Alertas gerados | 4 |
 | Alertas de severidade alta | 3 |
 | Alertas de severidade média | 1 |
-| Alertas pontuados pela IA | 4 |
-| Anomalias experimentais | 2 |
+| Alertas pontuados pela IA (contagem no histórico) | 4 |
+| Anomalias experimentais (contagem no histórico) | 2 |
 | Orientações de triagem | 4 |
 | Etapas registradas | 11 |
 
-A demonstração confirma o funcionamento dos recursos
-observados, não a eficácia operacional em produção.
+### Conferência das exportações JSON
+
+Os arquivos `cybershield_v340_historico.json` e
+`cybershield_v340_relatorio.json`, exportados na demonstração, foram
+conferidos: ambos identificam a versão 3.4.0 e apresentam contagens
+consistentes de alertas, severidades e orientações de triagem.
+
+O histórico identifica a origem como `synthetic_demo`, registra 11 etapas
+e declara `realtime: false` e `external_api: false`.
+
+O relatório completo contém os alertas do motor de regras, seus
+identificadores, evidências e orientações de triagem. Não inclui as
+pontuações individuais do Isolation Forest. O histórico registra apenas
+as contagens agregadas da IA. O campo de origem do relatório completo é
+genérico; sua identificação explícita como demonstração sintética poderá
+ser aprimorada em versão futura.
+
+A demonstração confirma o funcionamento dos recursos observados, não a
+eficácia operacional em produção. A conferência dos arquivos não equivale
+à reexecução independente do modelo ou do motor de detecção.
 
 ## 🏛️ Governança, Riscos e Compliance
 
@@ -473,7 +516,10 @@ obrigatório de aprovação implementado pelo modelo.
 ## 📁 Controles de upload
 
 A demonstração pública mantém os uploads desabilitados
-por padrão.
+por padrão. Em 11/12/2026, a mantenedora verificou visualmente que a
+interface pública não oferecia opção de upload de arquivos CSV ou JSON.
+Essa conferência não equivale a um teste completo dos mecanismos de
+segurança do upload.
 
 Para habilitar uploads exclusivamente em uma instalação
 privada e controlada, o operador precisa definir todas
@@ -615,6 +661,8 @@ O desenvolvimento futuro poderá contemplar:
 - Enriquecimento contextual dos alertas.
 - Avaliação independente do Isolation Forest.
 - Técnicas adicionais de explicabilidade.
+- Estudo da exportação de pontuações individuais da IA, explicações
+  e identificação explícita da origem dos dados nos relatórios JSON.
 - Monitoramento de model drift.
 - Gestão local de casos.
 - Aprimoramento dos controles de privacidade.
