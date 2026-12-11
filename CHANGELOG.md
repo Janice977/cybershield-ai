@@ -13,13 +13,23 @@ Referências: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e
 
 ## [Unreleased]
 
-Nenhuma alteração posterior à versão 3.4.0 registrada neste documento.
+Nenhuma alteração funcional posterior à versão 3.4.0 registrada neste documento.
+As revisões documentais pós-lançamento são registradas junto à versão 3.4.0.
 
-## [3.4.0] — Security, Governance & Quality Foundation
+## [3.4.0] - 2026-12-11
 
-**Registro de pré-lançamento (11/12/2026):** candidata a lançamento.
-Consulte as [Releases oficiais](https://github.com/Janice977/cybershield-ai/releases)
-para confirmar a publicação, a tag e a data efetiva de lançamento.
+**Security, Governance & Quality Foundation**
+
+**Status:** publicada oficialmente em 11/12/2026, com demonstração sintética
+validada no Streamlit. Projeto experimental, educacional e defensivo.
+
+- [Release oficial v3.4.0](https://github.com/Janice977/cybershield-ai/releases/tag/v3.4.0).
+- [Tag v3.4.0](https://github.com/Janice977/cybershield-ai/tree/v3.4.0).
+- [Commit de lançamento `b02dc4b`](https://github.com/Janice977/cybershield-ai/commit/b02dc4b1d176ad7d0995f4b14982a2fe98b56705).
+- [Demonstração pública](https://cybershield-ai-community.streamlit.app/).
+
+A publicação identifica uma versão do projeto e não constitui certificação
+ou comprovação de prontidão para ambientes de produção.
 
 Esta versão consolida os fundamentos de segurança, qualidade de software,
 pesquisa experimental, rastreabilidade e governança de inteligência artificial.
@@ -123,8 +133,8 @@ Resultados históricos registrados em 10/12/2026, no commit `c92c106`:
 | Riscos documentados | 20 |
 | Controles registrados | 20 |
 
-Referências históricas: workflow de testes #59, Bandit #14 e avaliação
-científica #20. As 140 execuções correspondem a 70 testes executados em duas
+Referências históricas: workflow de testes (execução 59), Bandit (execução 14)
+e avaliação científica (execução 20). As 140 execuções correspondem a 70 testes executados em duas
 versões do Python, não a 140 testes distintos.
 
 Na revisão de 11/12/2026 do [PR #24](https://github.com/Janice977/cybershield-ai/pull/24),
@@ -143,18 +153,36 @@ O comando `python -m pip_audit -r requirements.txt` retornou
 `No known vulnerabilities found`. O resultado se limita às dependências
 examinadas, ao ambiente e ao momento da execução.
 
-O PR #24 apresentou novamente quatro checks aprovados após o commit
-`ed8a50c`, sem conflitos com a branch main.
+O PR #24 apresentou novamente quatro checks aprovados após os commits
+`ed8a50c` e `83f6ab1` (último commit antes da integração), sem conflitos
+com a branch main. A auditoria de dependências registrada foi pré-merge;
+não representa uma nova execução no commit de lançamento.
 
 A aprovação dos testes não demonstra cobertura integral do código. Os
 resultados do Bandit referem-se ao escopo analisado e não garantem ausência
 absoluta de vulnerabilidades.
 
+### Evidências técnicas pós-merge
+
+Após a integração do [PR #24](https://github.com/Janice977/cybershield-ai/pull/24),
+os três workflows abaixo foram aprovados no commit de lançamento `b02dc4b`,
+em 11/12/2026:
+
+| Workflow | Execução | Resultado |
+|---|---:|---|
+| Testes Python 3.11 e 3.12 | 73 | Aprovado |
+| Bandit SAST | 28 | Aprovado |
+| Avaliação científica | 34 | Aprovado |
+
+[Histórico de execuções da branch main](https://github.com/Janice977/cybershield-ai/actions?query=branch%3Amain).
+Os resultados acima registram a aprovação dos workflows, não uma nova
+contagem detalhada de testes ou ocorrências de segurança.
+
 ### Baseline científica preservada
 
 - Dataset experimental: v1.0.0.
 - Motor de referência histórico: v3.3.0.
-- Motor da avaliação de pré-lançamento: v3.4.0 (workflow #28).
+- Motor da avaliação de pré-lançamento: v3.4.0 (execução 28 do workflow de avaliação).
 - Unidade de avaliação: cenário e respectiva regra-alvo.
 - Parâmetros: janela de 10 minutos, limiar de 5 falhas e 4 contas por origem.
 
@@ -183,7 +211,7 @@ SHA-256 do relatório histórico v3.3.0:
 5fb238a82aefcaa6825060181b1a45cfd8bf349a04f8844ae7d483bfe9e3b49e
 ```
 
-SHA-256 do relatório v3.4.0 recebido da avaliação #28:
+SHA-256 do relatório v3.4.0 recebido da execução 28 da avaliação:
 
 ```text
 967f7a2c649d3dae37cb946004ec5d32c6c84b8e68492a37c18b172d979299fc
@@ -205,6 +233,40 @@ cenário, não o desempenho do Isolation Forest nem todos os efeitos entre regra
 A comparação de relatórios não equivale a uma nova execução independente do motor.
 
 A baseline histórica permanece preservada para futuras comparações.
+
+### Validação funcional pós-lançamento
+
+Resultados observados na demonstração pública v3.4.0 em 11/12/2026:
+
+| Indicador | Resultado |
+|---|---:|
+| Eventos válidos | 12 |
+| Eventos inválidos | 0 |
+| Eventos duplicados | 0 |
+| Alertas gerados | 4 |
+| Alertas de severidade alta | 3 |
+| Alertas de severidade média | 1 |
+| Alertas pontuados pela IA (contagem no histórico) | 4 |
+| Anomalias experimentais (contagem no histórico) | 2 |
+| Orientações de triagem | 4 |
+| Etapas de processamento | 11 |
+
+Foram conferidos os arquivos exportados `cybershield_v340_historico.json`
+e `cybershield_v340_relatorio.json`. Ambos registram a versão 3.4.0;
+as contagens de alertas, severidades e orientações de triagem são consistentes.
+Os quatro alertas possuem identificadores distintos e as contagens de
+evidências correspondem às listas de evidências exportadas.
+
+O histórico identifica a origem sintética e registra contagens agregadas
+relativas à IA. O relatório de regras não inclui pontuações individuais do
+Isolation Forest e não identifica explicitamente a origem sintética.
+Esses pontos são oportunidades de aprimoramento das exportações futuras.
+
+A mantenedora verificou visualmente a ausência de opção de upload na
+interface pública. Essa verificação não substitui um teste completo de
+segurança dos mecanismos de upload. Os resultados não constituem avaliação
+independente do Isolation Forest, confirmação de ataques ou validação em produção.
+A avaliação dos riscos residuais permanece pendente.
 
 ### Documentação de referência
 
@@ -274,6 +336,8 @@ tags e releases existentes no repositório, conforme sua disponibilidade.
 - Enriquecimento contextual dos alertas.
 - Revisão do mapeamento MITRE ATT&CK.
 - Exportação de relatórios CSV.
+- Estudo de aprimoramento dos relatórios JSON, incluindo pontuações individuais
+  da IA, explicações e identificação explícita da origem dos dados.
 
 ### v3.6.0 — Incident Response & Privacy
 

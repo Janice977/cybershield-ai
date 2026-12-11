@@ -67,8 +67,16 @@ de eficácia em ambientes de produção.
 
 ## 3. v3.4.0 — Security, Governance & Quality Foundation
 
-**Status: candidata a lançamento — controles pré-lançamento aprovados nas
-execuções registradas; integração e publicação oficial ainda pendentes.**
+**Status: publicada oficialmente em 11/12/2026, com demonstração sintética
+validada no Streamlit. Projeto experimental e educacional.**
+
+- [Release oficial v3.4.0](https://github.com/Janice977/cybershield-ai/releases/tag/v3.4.0).
+- [Tag v3.4.0](https://github.com/Janice977/cybershield-ai/tree/v3.4.0).
+- [Commit de lançamento `b02dc4b`](https://github.com/Janice977/cybershield-ai/commit/b02dc4b1d176ad7d0995f4b14982a2fe98b56705), com assinatura verificada pelo GitHub.
+- [Demonstração pública](https://cybershield-ai-community.streamlit.app/).
+
+A publicação oficial identifica uma versão do projeto, não sua prontidão
+para uso em produção.
 
 ### 3.1. Engenharia e qualidade de software
 
@@ -122,7 +130,7 @@ A avaliação independente da IA e dos riscos residuais
 permanece como trabalho futuro, não como entrega
 concluída desta versão.
 
-### 3.5. Evidências técnicas pré-lançamento
+### 3.5. Evidências técnicas de lançamento
 
 Resultados históricos registrados em 10/12/2026, no commit `c92c106`
 (testes #59, Bandit #14 e avaliação científica #20):
@@ -148,7 +156,8 @@ As 140 execuções correspondem a 70 testes executados
 em duas versões do Python.
 
 Em 11/12/2026, o PR #24 apresentou quatro checks aprovados após o commit
-`4e56477`, sem conflitos com a branch main.
+`4e56477` e novamente após o commit final `83f6ab1`, sem conflitos
+com a branch main.
 
 | Controle | Resultado registrado |
 |---|---|
@@ -162,7 +171,20 @@ Referências: [PR #24](https://github.com/Janice977/cybershield-ai/pull/24) e
 [auditoria #9](https://github.com/Janice977/cybershield-ai/actions/runs/48845927951).
 A auditoria #9 executou `python -m pip_audit -r requirements.txt` no commit
 `3bc9037` e retornou `No known vulnerabilities found`. Esse commit antecede
-as atualizações documentais do CHANGELOG.
+as atualizações documentais finais.
+
+Após a integração do PR #24, os seguintes workflows foram aprovados no
+commit de lançamento `b02dc4b`, em 11/12/2026:
+
+| Workflow | Execução | Resultado |
+|---|---:|---|
+| Testes Python 3.11 e 3.12 | 73 | Aprovado |
+| Bandit SAST | 28 | Aprovado |
+| Avaliação científica | 34 | Aprovado |
+
+[Histórico de execuções da branch main](https://github.com/Janice977/cybershield-ai/actions?query=branch%3Amain).
+A auditoria de dependências registrada acima é pré-merge; não corresponde
+a uma nova execução no commit de lançamento.
 
 Os resultados do Bandit e do pip-audit se limitam ao escopo, ambiente e
 momento das respectivas execuções. Não garantem ausência absoluta de
@@ -236,7 +258,7 @@ e datasets devidamente identificados e versionados.
 | [Dataset experimental](../data/evaluation_scenarios.json) | Cenários versionados |
 | [Security Policy](../SECURITY.md) | Comunicação de vulnerabilidades |
 
-### 3.8. Preparação do lançamento
+### 3.8. Lançamento e validação pós-publicação
 
 - [x] Validação funcional da demonstração v3.3.0.
 - [x] Validação da exportação do histórico de processamento.
@@ -250,15 +272,51 @@ e datasets devidamente identificados e versionados.
 - [x] Revisão da avaliação científica #28 após o versionamento.
 - [x] Comparação integral dos relatórios científicos recebidos com a baseline.
 - [x] Auditoria de dependências #9 aprovada no commit `3bc9037`.
-- [ ] Revisão final do README, CHANGELOG e avisos dos workflows.
-- [ ] Confirmação dos checks no último commit antes da integração.
-- [ ] Integração da branch de lançamento por meio do PR #24.
-- [ ] Criação da tag v3.4.0 no commit de lançamento.
-- [ ] Publicação da Release v3.4.0.
-- [ ] Validação funcional da demonstração Streamlit v3.4.0 após o lançamento.
+- [x] Revisão documental do README e CHANGELOG antes da integração.
+- [x] Confirmação dos quatro checks no commit final `83f6ab1`.
+- [x] Integração da branch de lançamento por meio do PR #24.
+- [x] Aprovação dos três workflows pós-merge no commit `b02dc4b`.
+- [x] Criação da tag v3.4.0 no commit de lançamento.
+- [x] Publicação da Release v3.4.0 em 11/12/2026.
+- [x] Validação funcional da demonstração Streamlit v3.4.0 após o lançamento.
+- [x] Conferência dos dois relatórios JSON exportados pela demonstração.
+- [x] Verificação visual da ausência de opção de upload na interface pública.
 
-A versão será considerada lançada somente após
-a publicação oficial da Release correspondente.
+A Release está publicada. A atualização documental pós-lançamento e a
+correção do link da auditoria nas notas da Release são atividades de
+encerramento, sem alteração da tag ou do código de detecção.
+A revisão integral de avisos dos workflows não foi comprovada neste registro.
+
+### 3.9. Evidências funcionais pós-lançamento
+
+Resultados observados na demonstração sintética v3.4.0 em 11/12/2026:
+
+| Indicador | Resultado |
+|---|---:|
+| Eventos válidos | 12 |
+| Eventos inválidos | 0 |
+| Eventos duplicados | 0 |
+| Alertas gerados | 4 |
+| Alertas de severidade alta | 3 |
+| Alertas de severidade média | 1 |
+| Alertas pontuados pela IA (contagem no histórico) | 4 |
+| Anomalias experimentais (contagem no histórico) | 2 |
+| Orientações de triagem | 4 |
+| Etapas de processamento | 11 |
+
+Os arquivos `cybershield_v340_historico.json` e
+`cybershield_v340_relatorio.json` exportados na demonstração foram
+conferidos e registram a versão 3.4.0. As contagens de alertas,
+severidades e orientações de triagem são consistentes entre eles.
+O relatório contém os alertas do motor de regras e não inclui as
+pontuações individuais do Isolation Forest; o histórico registra apenas
+as contagens agregadas da IA. A identificação explícita da origem
+sintética no relatório completo também pode ser aprimorada em versão futura.
+
+A ausência de opção de upload foi verificada visualmente pela mantenedora
+na interface pública. Essa verificação não equivale a um teste de segurança
+completo dos mecanismos de upload. A demonstração não constitui validação
+de eficácia operacional nem reavaliação independente do modelo de IA.
 
 ## 4. v3.5.0 — Explainable AI & SOC Analytics
 
@@ -294,7 +352,8 @@ a publicação oficial da Release correspondente.
 - Diferenciação entre evidências observadas e hipóteses.
 - Indicadores experimentais de qualidade da triagem.
 - Exportação de relatórios CSV.
-- Aprimoramento dos relatórios JSON.
+- Aprimoramento dos relatórios JSON, incluindo estudo da exportação das
+  pontuações individuais da IA, explicações e identificação da origem dos dados.
 - Aprimoramento da visualização analítica.
 
 ### 4.4. Métricas e critérios científicos
@@ -542,4 +601,4 @@ Defesa inteligente. IA responsável. Governança confiável.
 
 **Licença:** MIT
 
-**Última atualização:** 11/12/2026 (revisão pré-lançamento)
+**Última atualização:** 11/12/2026 (revisão pós-lançamento)
