@@ -17,7 +17,9 @@ Nenhuma alteração posterior à versão 3.4.0 registrada neste documento.
 
 ## [3.4.0] — Security, Governance & Quality Foundation
 
-**Status:** candidata a lançamento. Release oficial ainda não publicada.
+**Registro de pré-lançamento (11/12/2026):** candidata a lançamento.
+Consulte as [Releases oficiais](https://github.com/Janice977/cybershield-ai/releases)
+para confirmar a publicação, a tag e a data efetiva de lançamento.
 
 Esta versão consolida os fundamentos de segurança, qualidade de software,
 pesquisa experimental, rastreabilidade e governança de inteligência artificial.
@@ -135,8 +137,14 @@ os quatro checks foram aprovados após o commit `3bc9037`:
 | Bandit SAST | Aprovado |
 | Avaliação científica | Aprovado |
 
-A auditoria manual de dependências #9 foi solicitada na branch
-`release/v3.4.0`; seu resultado ainda não foi confirmado nesta revisão.
+A [auditoria manual de dependências #9](https://github.com/Janice977/cybershield-ai/actions/runs/48845927951)
+foi aprovada na branch `release/v3.4.0`, no commit `3bc9037`, em 11/12/2026.
+O comando `python -m pip_audit -r requirements.txt` retornou
+`No known vulnerabilities found`. O resultado se limita às dependências
+examinadas, ao ambiente e ao momento da execução.
+
+O PR #24 apresentou novamente quatro checks aprovados após o commit
+`ed8a50c`, sem conflitos com a branch main.
 
 A aprovação dos testes não demonstra cobertura integral do código. Os
 resultados do Bandit referem-se ao escopo analisado e não garantem ausência
