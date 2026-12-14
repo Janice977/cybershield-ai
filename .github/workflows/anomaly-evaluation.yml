@@ -1,0 +1,94 @@
+name: Avaliacao experimental do Isolation Forest
+
+# Manual execution: the reference experiment is started explicitly after merge.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  anomaly-evaluation:
+    name: Avaliacao contextual e reprodutibilidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONHASHSEED: '0'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias e registrar ambiente
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/anomaly-evaluation"
+          python -m pip install -r requirements.txt
+          python -m pip freeze > "$RUNNER_TEMP/anomaly-evaluation/dependencies.txt"
+          python -m pip check
+
+      - name: Executar avaliacao em dois processos
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/anomaly-evaluation"
+          python -m src.anomaly_evaluation \
+            --dataset data/anomaly_evaluation_v1.0.0.json \
+            --output "$output_dir/anomaly_evaluation_v1.0.0.json" \
+            --commit "$GITHUB_SHA"
+          python -m src.anomaly_evaluation \
+            --dataset data/anomaly_evaluation_v1.0.0.json \
+            --output "$output_dir/anomaly_evaluation_repeat.json" \
+            --commit "$GITHUB_SHA"
+          sha256sum "$output_dir/"*.json | tee "$output_dir/report-sha256.txt"
+
+      - name: Comparar relatorios e registrar resultado
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/anomaly-evaluation"
+          if cmp -s "$output_dir/anomaly_evaluation_v1.0.0.json" "$output_dir/anomaly_evaluation_repeat.json"; then
+            echo 'PASS: byte-identical reports from two separate processes in the same environment.' | tee "$output_dir/reproducibility.txt"
+          else
+            echo 'FAIL: reports differ; inspect both artifacts before interpreting reproducibility.' | tee "$output_dir/reproducibility.txt"
+            exit 1
+          fi
+
+      - name: Exibir resumo experimental
+        shell: bash
+        run: |
+          python - "$RUNNER_TEMP/anomaly-evaluation/anomaly_evaluation_v1.0.0.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          print(json.dumps({
+              'dataset_sha256': report['dataset_sha256'],
+              'engine_version': report['engine_version'],
+              'main': report['main']['overall'],
+              'challenge': report['challenge']['overall'],
+              'feature_audit': report['feature_audit'],
+              'limitations': report['limitations'],
+          }, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Preservar evidencias experimentais
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cybershield-anomaly-evaluation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/anomaly-evaluation/
+          retention-days: 30
+          if-no-files-found: error
