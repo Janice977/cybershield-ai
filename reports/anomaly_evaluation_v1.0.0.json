@@ -1,0 +1,5075 @@
+{
+  "cases": [
+    {
+      "case_id": "D-01-06",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-01-1-03",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "D-02-09",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 20.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "D-02-03",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-02-1-16",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-02-1-07",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-03-0-18",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "D-03-06",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-02-1-17",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-03-1-20",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-01-1-17",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-04-0-03",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-04-0-09",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "D-01-07",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "M-03-1-08",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-0-06",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-02-0-16",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-0-05",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-01-1-05",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-02-0-05",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-04-0-26",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-04-0-14",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "D-03-09",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "D-02-07",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 16.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "M-02-0-14",
+      "decision_score": -0.08539379386529466,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 7.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-03-0-17",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-03-0-28",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-01-0-09",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-04-1-27",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "D-04-03",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-04-0-07",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-02-1-13",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-03-0-22",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-01-0-04",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-01-0-08",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-01-1-15",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-01-1-16",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-01-1-07",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-03-0-26",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-02-0-08",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-1-10",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-01-1-04",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-02-1-05",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 16.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-04-0-04",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-0-23",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-03-0-11",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-03-0-27",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-01-0-07",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-03-1-13",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-04-0-13",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-04-0-27",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-03-0-30",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-04-1-14",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-1-10",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-02-1-15",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 16.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-03-0-25",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-01-0-11",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-04-1-21",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-02-0-10",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-03-0-09",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-04-1-29",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "D-04-05",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-03-1-09",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-03-1-06",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-14",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-10",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-25",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "D-03-05",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-02-1-01",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "D-01-01",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-01-0-10",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-04-1-06",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "D-01-04",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-01-0-06",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-04-1-07",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-04-0-16",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "D-04-01",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-01-1-02",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-02-1-04",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 12.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-04-0-15",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-0-14",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-03-1-30",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-0-12",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-02-0-07",
+      "decision_score": -0.028920556338052683,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-02-0-20",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-04-1-17",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-01-0-15",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "D-02-04",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-02-1-08",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-02-0-15",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-04-0-11",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-03-1-16",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "D-01-02",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-02-1-14",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 12.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-04-0-22",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-04-0-21",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-02-1-06",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-02-0-01",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-02-1-20",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 16.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-02-0-18",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-0-20",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-02-1-11",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-02-1-19",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 12.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-04-1-25",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-01-0-17",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-02-0-02",
+      "decision_score": -0.028920556338052683,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-0-12",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-03-1-28",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-0-07",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "D-01-03",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-03-0-24",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "D-03-01",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-03-1-15",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-03-0-03",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-04-0-28",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-02-1-09",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 12.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "M-01-1-19",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "D-02-01",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-01-1-13",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "D-02-10",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 20.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "M-04-0-10",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-0-12",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-01-1-12",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "D-02-06",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 12.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-03-0-01",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-04-1-26",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "D-01-09",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "M-01-1-18",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-03-1-23",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-03-0-29",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "D-03-08",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "D-04-09",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "M-03-1-11",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-03-0-20",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-04-0-25",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "D-04-02",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-04-0-30",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-0-21",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-04-0-23",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-04-1-12",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-1-18",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-0-04",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-04-0-02",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-0-19",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-02-0-13",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-01-1-06",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-03-0-10",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-03-1-18",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "D-04-07",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "M-04-1-24",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-0-06",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-02-1-03",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_origem"
+    },
+    {
+      "case_id": "D-02-08",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 16.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "M-02-0-03",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-01-0-16",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-03-1-05",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "D-04-10",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "M-02-0-19",
+      "decision_score": -0.08539379386529466,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 7.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-03-1-03",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-03-1-04",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-0-16",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-04-0-19",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-02-0-04",
+      "decision_score": -0.08539379386529466,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 7.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-0-18",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "M-04-1-16",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "D-03-10",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "M-03-1-29",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-04-0-08",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-04-0-01",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-04-1-11",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-03-0-14",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-01-0-02",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_teste"
+    },
+    {
+      "case_id": "D-03-04",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-01-0-01",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "D-01-05",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "D-01-08",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "D-04-08",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "D-01-10",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "telemetria_incompleta"
+    },
+    {
+      "case_id": "M-02-0-11",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-02-1-18",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 8.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-04-0-17",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-02-0-06",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-03-0-02",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-04-0-29",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-01-1-20",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-03-1-27",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-01-0-13",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "D-04-06",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-01-1-11",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-03-1-21",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-04-1-04",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-02-0-17",
+      "decision_score": -0.028920556338052683,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "D-03-07",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "categoria_contexto"
+    },
+    {
+      "case_id": "M-02-1-10",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 16.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "D-02-05",
+      "decision_score": -0.09203444058093924,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 12.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "severidade_contexto"
+    },
+    {
+      "case_id": "M-03-1-12",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-1-19",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-02-1-02",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "D-03-02",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-01-0-03",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-02-0-09",
+      "decision_score": -0.08539379386529466,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 7.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_integracao"
+    },
+    {
+      "case_id": "M-03-1-01",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "D-02-02",
+      "decision_score": 0.05189200125648541,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 4.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-002",
+      "scenario_family": "contexto_ausente"
+    },
+    {
+      "case_id": "M-04-1-30",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-0-20",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-0-05",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-04-1-15",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-01-1-09",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-04-1-01",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-03-1-22",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-19",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-03-1-26",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-1-28",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-1-03",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-04-1-23",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-01-1-01",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_horario"
+    },
+    {
+      "case_id": "M-04-1-09",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-04-1-08",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-04-0-05",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-03-0-13",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-01-1-08",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-02-1-12",
+      "decision_score": -0.06923690449029729,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 6.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "desvio_contas"
+    },
+    {
+      "case_id": "M-04-0-18",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-0-08",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_telemetria"
+    },
+    {
+      "case_id": "M-04-0-24",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "rotina_sensor"
+    },
+    {
+      "case_id": "M-03-1-24",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-01-1-14",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "desvio_rotina"
+    },
+    {
+      "case_id": "M-02-0-12",
+      "decision_score": -0.028920556338052683,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-002",
+      "scenario_family": "rotina_exercicio"
+    },
+    {
+      "case_id": "M-04-1-05",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "M-04-1-13",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_ativo"
+    },
+    {
+      "case_id": "D-03-03",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "contexto_conflitante"
+    },
+    {
+      "case_id": "M-04-1-22",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-02",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-07",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "M-01-0-19",
+      "decision_score": 0.06147494387870778,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 5.0,
+        "rule_auth": 1.0,
+        "rule_malware": 0.0,
+        "rule_ot": 0.0,
+        "severity_high": 0.0
+      },
+      "group": "main",
+      "predicted_anomaly": false,
+      "rule_id": "CSAI-001",
+      "scenario_family": "rotina_autenticacao"
+    },
+    {
+      "case_id": "M-04-1-02",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-0-15",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 0,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "rotina_simulador"
+    },
+    {
+      "case_id": "M-04-1-20",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "desvio_janela"
+    },
+    {
+      "case_id": "M-03-1-17",
+      "decision_score": -0.05571397107185083,
+      "expected_anomaly": 1,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 0.0,
+        "rule_ot": 1.0,
+        "severity_high": 1.0
+      },
+      "group": "main",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-003",
+      "scenario_family": "desvio_processo"
+    },
+    {
+      "case_id": "D-04-04",
+      "decision_score": -0.09924704029003184,
+      "expected_anomaly": null,
+      "features": {
+        "evidence_count": 1.0,
+        "rule_auth": 0.0,
+        "rule_malware": 1.0,
+        "rule_ot": 0.0,
+        "severity_high": 1.0
+      },
+      "group": "challenge",
+      "predicted_anomaly": true,
+      "rule_id": "CSAI-004",
+      "scenario_family": "contexto_conflitante"
+    }
+  ],
+  "challenge": {
+    "by_family": {
+      "categoria_contexto": {
+        "count": 8,
+        "flagged": 6,
+        "flagged_fraction": 0.75,
+        "max": 0.06147494387870778,
+        "median": -0.07387420582639503,
+        "min": -0.09924704029003184
+      },
+      "contexto_ausente": {
+        "count": 8,
+        "flagged": 4,
+        "flagged_fraction": 0.5,
+        "max": 0.06147494387870778,
+        "median": -0.0019109849076827112,
+        "min": -0.09924704029003184
+      },
+      "contexto_conflitante": {
+        "count": 8,
+        "flagged": 6,
+        "flagged_fraction": 0.75,
+        "max": 0.06147494387870778,
+        "median": -0.07387420582639503,
+        "min": -0.09924704029003184
+      },
+      "severidade_contexto": {
+        "count": 8,
+        "flagged": 6,
+        "flagged_fraction": 0.75,
+        "max": 0.06147494387870778,
+        "median": -0.07387420582639503,
+        "min": -0.09924704029003184
+      },
+      "telemetria_incompleta": {
+        "count": 8,
+        "flagged": 6,
+        "flagged_fraction": 0.75,
+        "max": 0.06147494387870778,
+        "median": -0.07387420582639503,
+        "min": -0.09924704029003184
+      }
+    },
+    "by_rule": {
+      "CSAI-001": {
+        "count": 10,
+        "flagged": 0,
+        "flagged_fraction": 0.0,
+        "max": 0.06147494387870778,
+        "median": 0.06147494387870778,
+        "min": 0.06147494387870778
+      },
+      "CSAI-002": {
+        "count": 10,
+        "flagged": 8,
+        "flagged_fraction": 0.8,
+        "max": 0.05189200125648541,
+        "median": -0.09203444058093924,
+        "min": -0.09203444058093924
+      },
+      "CSAI-003": {
+        "count": 10,
+        "flagged": 10,
+        "flagged_fraction": 1.0,
+        "max": -0.05571397107185083,
+        "median": -0.05571397107185083,
+        "min": -0.05571397107185083
+      },
+      "CSAI-004": {
+        "count": 10,
+        "flagged": 10,
+        "flagged_fraction": 1.0,
+        "max": -0.09924704029003184,
+        "median": -0.09924704029003184,
+        "min": -0.09924704029003184
+      }
+    },
+    "overall": {
+      "count": 40,
+      "flagged": 28,
+      "flagged_fraction": 0.7,
+      "max": 0.06147494387870778,
+      "median": -0.05571397107185083,
+      "min": -0.09924704029003184
+    }
+  },
+  "commit_supplied_by_operator": "54787fbf0835b9551a5ed21077bb83608825b558",
+  "dataset_sha256": "f010aff653f4506b0d07acea5ad4878f353c93b4013ace813361f04bb9d67bc1",
+  "dataset_version": "1.0.0",
+  "engine_parameters": {
+    "fail_threshold": 5,
+    "spray_accounts": 4,
+    "window_minutes": 10
+  },
+  "engine_version": "3.4.0",
+  "environment": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "evaluation_unit": "alert",
+  "feature_audit": {
+    "all_unique_vectors": 11,
+    "challenge_cases_with_training_vector_match": 32,
+    "main_cases_in_mixed_label_vectors": 184,
+    "main_cases_with_training_vector_match": 180,
+    "main_context_accuracy_upper_bound": 0.54,
+    "main_majority_correct_ceiling_count": 108,
+    "main_mixed_label_vectors": 6,
+    "main_repeated_cases_beyond_first": 190,
+    "main_unique_vectors": 10,
+    "main_unique_vectors_with_training_match": 6,
+    "note": "Feature coincidences are not necessarily leakage. The ceiling is empirical, specific to these contextual labels, not a measured model score.",
+    "reference_training_unique_vectors_reconstructed": 38,
+    "vectors": [
+      {
+        "atypical": 30,
+        "features": {
+          "evidence_count": 1.0,
+          "rule_auth": 0.0,
+          "rule_malware": 1.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 30
+      },
+      {
+        "atypical": 30,
+        "features": {
+          "evidence_count": 1.0,
+          "rule_auth": 0.0,
+          "rule_malware": 0.0,
+          "rule_ot": 1.0,
+          "severity_high": 1.0
+        },
+        "typical": 30
+      },
+      {
+        "atypical": 4,
+        "features": {
+          "evidence_count": 4.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 4
+      },
+      {
+        "atypical": 20,
+        "features": {
+          "evidence_count": 5.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 0.0
+        },
+        "typical": 20
+      },
+      {
+        "atypical": 0,
+        "features": {
+          "evidence_count": 5.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 4
+      },
+      {
+        "atypical": 4,
+        "features": {
+          "evidence_count": 6.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 4
+      },
+      {
+        "atypical": 0,
+        "features": {
+          "evidence_count": 7.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 4
+      },
+      {
+        "atypical": 4,
+        "features": {
+          "evidence_count": 8.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 4
+      },
+      {
+        "atypical": 4,
+        "features": {
+          "evidence_count": 12.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 0
+      },
+      {
+        "atypical": 4,
+        "features": {
+          "evidence_count": 16.0,
+          "rule_auth": 1.0,
+          "rule_malware": 0.0,
+          "rule_ot": 0.0,
+          "severity_high": 1.0
+        },
+        "typical": 0
+      }
+    ]
+  },
+  "label_scope": "synthetic contextual atypicality, not attack or incident",
+  "limitations": [
+    "Not a feature-rarity benchmark or external operational validation.",
+    "Context labels are not model inputs; repeated vectors are intentional.",
+    "Challenges have no labels and are excluded from classification metrics.",
+    "The supplied commit is not independently verified by this module.",
+    "A single run does not establish reproducibility across processes or environments."
+  ],
+  "main": {
+    "by_family": {
+      "desvio_ativo": {
+        "average_precision": null,
+        "count": 15,
+        "fn": 0,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "f1": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "fnr": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "recall": {
+            "denominator": 15,
+            "numerator": 15
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0,
+          "fpr": null,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 15,
+          "flagged": 15,
+          "flagged_fraction": 1.0,
+          "max": -0.09924704029003184,
+          "median": -0.09924704029003184,
+          "min": -0.09924704029003184
+        },
+        "tn": 0,
+        "tp": 15
+      },
+      "desvio_contas": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 2,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 8
+          },
+          "f1": {
+            "denominator": 18,
+            "numerator": 16
+          },
+          "fnr": {
+            "denominator": 10,
+            "numerator": 2
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 8,
+            "numerator": 8
+          },
+          "recall": {
+            "denominator": 10,
+            "numerator": 8
+          }
+        },
+        "metrics": {
+          "accuracy": 0.8,
+          "f1": 0.8888888888888888,
+          "fnr": 0.2,
+          "fpr": null,
+          "precision": 1.0,
+          "recall": 0.8
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 8,
+          "flagged_fraction": 0.8,
+          "max": 0.05189200125648541,
+          "median": -0.09203444058093924,
+          "min": -0.09203444058093924
+        },
+        "tn": 0,
+        "tp": 8
+      },
+      "desvio_horario": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 10,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 0
+          },
+          "f1": {
+            "denominator": 10,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 10,
+            "numerator": 10
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 10,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": null,
+          "precision": null,
+          "recall": 0.0
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 0,
+          "flagged_fraction": 0.0,
+          "max": 0.06147494387870778,
+          "median": 0.06147494387870778,
+          "min": 0.06147494387870778
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "desvio_janela": {
+        "average_precision": null,
+        "count": 30,
+        "fn": 0,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "f1": {
+            "denominator": 60,
+            "numerator": 60
+          },
+          "fnr": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "recall": {
+            "denominator": 30,
+            "numerator": 30
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0,
+          "fpr": null,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 30,
+          "flagged": 30,
+          "flagged_fraction": 1.0,
+          "max": -0.05571397107185083,
+          "median": -0.07748050568094134,
+          "min": -0.09924704029003184
+        },
+        "tn": 0,
+        "tp": 30
+      },
+      "desvio_origem": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 2,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 8
+          },
+          "f1": {
+            "denominator": 18,
+            "numerator": 16
+          },
+          "fnr": {
+            "denominator": 10,
+            "numerator": 2
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 8,
+            "numerator": 8
+          },
+          "recall": {
+            "denominator": 10,
+            "numerator": 8
+          }
+        },
+        "metrics": {
+          "accuracy": 0.8,
+          "f1": 0.8888888888888888,
+          "fnr": 0.2,
+          "fpr": null,
+          "precision": 1.0,
+          "recall": 0.8
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 8,
+          "flagged_fraction": 0.8,
+          "max": 0.05189200125648541,
+          "median": -0.09203444058093924,
+          "min": -0.09203444058093924
+        },
+        "tn": 0,
+        "tp": 8
+      },
+      "desvio_processo": {
+        "average_precision": null,
+        "count": 15,
+        "fn": 0,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "f1": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "fnr": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "recall": {
+            "denominator": 15,
+            "numerator": 15
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0,
+          "fpr": null,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 15,
+          "flagged": 15,
+          "flagged_fraction": 1.0,
+          "max": -0.05571397107185083,
+          "median": -0.05571397107185083,
+          "min": -0.05571397107185083
+        },
+        "tn": 0,
+        "tp": 15
+      },
+      "desvio_rotina": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 10,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 0
+          },
+          "f1": {
+            "denominator": 10,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 10,
+            "numerator": 10
+          },
+          "fpr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 10,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": null,
+          "precision": null,
+          "recall": 0.0
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 0,
+          "flagged_fraction": 0.0,
+          "max": 0.06147494387870778,
+          "median": 0.06147494387870778,
+          "min": 0.06147494387870778
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "rotina_autenticacao": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 0,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 10
+          },
+          "f1": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 10,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "f1": null,
+          "fnr": null,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 0,
+          "flagged_fraction": 0.0,
+          "max": 0.06147494387870778,
+          "median": 0.06147494387870778,
+          "min": 0.06147494387870778
+        },
+        "tn": 10,
+        "tp": 0
+      },
+      "rotina_exercicio": {
+        "average_precision": null,
+        "count": 25,
+        "fn": 0,
+        "fp": 23,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 25,
+            "numerator": 2
+          },
+          "f1": {
+            "denominator": 23,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 25,
+            "numerator": 23
+          },
+          "precision": {
+            "denominator": 23,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.08,
+          "f1": 0.0,
+          "fnr": null,
+          "fpr": 0.92,
+          "precision": 0.0,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 25,
+          "flagged": 23,
+          "flagged_fraction": 0.92,
+          "max": 0.05189200125648541,
+          "median": -0.09924704029003184,
+          "min": -0.09924704029003184
+        },
+        "tn": 2,
+        "tp": 0
+      },
+      "rotina_integracao": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 0,
+        "fp": 8,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 2
+          },
+          "f1": {
+            "denominator": 8,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 10,
+            "numerator": 8
+          },
+          "precision": {
+            "denominator": 8,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.2,
+          "f1": 0.0,
+          "fnr": null,
+          "fpr": 0.8,
+          "precision": 0.0,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 8,
+          "flagged_fraction": 0.8,
+          "max": 0.05189200125648541,
+          "median": -0.06923690449029729,
+          "min": -0.09203444058093924
+        },
+        "tn": 2,
+        "tp": 0
+      },
+      "rotina_sensor": {
+        "average_precision": null,
+        "count": 15,
+        "fn": 0,
+        "fp": 15,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "f1": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "precision": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.0,
+          "f1": 0.0,
+          "fnr": null,
+          "fpr": 1.0,
+          "precision": 0.0,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 15,
+          "flagged": 15,
+          "flagged_fraction": 1.0,
+          "max": -0.09924704029003184,
+          "median": -0.09924704029003184,
+          "min": -0.09924704029003184
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "rotina_simulador": {
+        "average_precision": null,
+        "count": 15,
+        "fn": 0,
+        "fp": 15,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "f1": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "precision": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.0,
+          "f1": 0.0,
+          "fnr": null,
+          "fpr": 1.0,
+          "precision": 0.0,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 15,
+          "flagged": 15,
+          "flagged_fraction": 1.0,
+          "max": -0.05571397107185083,
+          "median": -0.05571397107185083,
+          "min": -0.05571397107185083
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "rotina_telemetria": {
+        "average_precision": null,
+        "count": 15,
+        "fn": 0,
+        "fp": 15,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "f1": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 15,
+            "numerator": 15
+          },
+          "precision": {
+            "denominator": 15,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.0,
+          "f1": 0.0,
+          "fnr": null,
+          "fpr": 1.0,
+          "precision": 0.0,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 15,
+          "flagged": 15,
+          "flagged_fraction": 1.0,
+          "max": -0.05571397107185083,
+          "median": -0.05571397107185083,
+          "min": -0.05571397107185083
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "rotina_teste": {
+        "average_precision": null,
+        "count": 10,
+        "fn": 0,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 10,
+            "numerator": 10
+          },
+          "f1": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 10,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "f1": null,
+          "fnr": null,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null
+        },
+        "roc_auc": null,
+        "scores": {
+          "count": 10,
+          "flagged": 0,
+          "flagged_fraction": 0.0,
+          "max": 0.06147494387870778,
+          "median": 0.06147494387870778,
+          "min": 0.06147494387870778
+        },
+        "tn": 10,
+        "tp": 0
+      }
+    },
+    "by_rule": {
+      "CSAI-001": {
+        "average_precision": 0.5,
+        "count": 40,
+        "fn": 20,
+        "fp": 0,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 40,
+            "numerator": 20
+          },
+          "f1": {
+            "denominator": 20,
+            "numerator": 0
+          },
+          "fnr": {
+            "denominator": 20,
+            "numerator": 20
+          },
+          "fpr": {
+            "denominator": 20,
+            "numerator": 0
+          },
+          "precision": {
+            "denominator": 0,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 20,
+            "numerator": 0
+          }
+        },
+        "metrics": {
+          "accuracy": 0.5,
+          "f1": 0.0,
+          "fnr": 1.0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "roc_auc": 0.5,
+        "scores": {
+          "count": 40,
+          "flagged": 0,
+          "flagged_fraction": 0.0,
+          "max": 0.06147494387870778,
+          "median": 0.06147494387870778,
+          "min": 0.06147494387870778
+        },
+        "tn": 20,
+        "tp": 0
+      },
+      "CSAI-002": {
+        "average_precision": 0.6642857142857143,
+        "count": 40,
+        "fn": 4,
+        "fp": 16,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 40,
+            "numerator": 20
+          },
+          "f1": {
+            "denominator": 52,
+            "numerator": 32
+          },
+          "fnr": {
+            "denominator": 20,
+            "numerator": 4
+          },
+          "fpr": {
+            "denominator": 20,
+            "numerator": 16
+          },
+          "precision": {
+            "denominator": 32,
+            "numerator": 16
+          },
+          "recall": {
+            "denominator": 20,
+            "numerator": 16
+          }
+        },
+        "metrics": {
+          "accuracy": 0.5,
+          "f1": 0.6153846153846154,
+          "fnr": 0.2,
+          "fpr": 0.8,
+          "precision": 0.5,
+          "recall": 0.8
+        },
+        "roc_auc": 0.6599999999999999,
+        "scores": {
+          "count": 40,
+          "flagged": 32,
+          "flagged_fraction": 0.8,
+          "max": 0.05189200125648541,
+          "median": -0.07731534917779598,
+          "min": -0.09203444058093924
+        },
+        "tn": 4,
+        "tp": 16
+      },
+      "CSAI-003": {
+        "average_precision": 0.5,
+        "count": 60,
+        "fn": 0,
+        "fp": 30,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 60,
+            "numerator": 30
+          },
+          "f1": {
+            "denominator": 90,
+            "numerator": 60
+          },
+          "fnr": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "precision": {
+            "denominator": 60,
+            "numerator": 30
+          },
+          "recall": {
+            "denominator": 30,
+            "numerator": 30
+          }
+        },
+        "metrics": {
+          "accuracy": 0.5,
+          "f1": 0.6666666666666666,
+          "fnr": 0.0,
+          "fpr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "roc_auc": 0.5,
+        "scores": {
+          "count": 60,
+          "flagged": 60,
+          "flagged_fraction": 1.0,
+          "max": -0.05571397107185083,
+          "median": -0.05571397107185083,
+          "min": -0.05571397107185083
+        },
+        "tn": 0,
+        "tp": 30
+      },
+      "CSAI-004": {
+        "average_precision": 0.5,
+        "count": 60,
+        "fn": 0,
+        "fp": 30,
+        "metric_fractions": {
+          "accuracy": {
+            "denominator": 60,
+            "numerator": 30
+          },
+          "f1": {
+            "denominator": 90,
+            "numerator": 60
+          },
+          "fnr": {
+            "denominator": 30,
+            "numerator": 0
+          },
+          "fpr": {
+            "denominator": 30,
+            "numerator": 30
+          },
+          "precision": {
+            "denominator": 60,
+            "numerator": 30
+          },
+          "recall": {
+            "denominator": 30,
+            "numerator": 30
+          }
+        },
+        "metrics": {
+          "accuracy": 0.5,
+          "f1": 0.6666666666666666,
+          "fnr": 0.0,
+          "fpr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "roc_auc": 0.5,
+        "scores": {
+          "count": 60,
+          "flagged": 60,
+          "flagged_fraction": 1.0,
+          "max": -0.09924704029003184,
+          "median": -0.09924704029003184,
+          "min": -0.09924704029003184
+        },
+        "tn": 0,
+        "tp": 30
+      }
+    },
+    "overall": {
+      "average_precision": 0.5112789344368291,
+      "count": 200,
+      "fn": 24,
+      "fp": 76,
+      "metric_fractions": {
+        "accuracy": {
+          "denominator": 200,
+          "numerator": 100
+        },
+        "f1": {
+          "denominator": 252,
+          "numerator": 152
+        },
+        "fnr": {
+          "denominator": 100,
+          "numerator": 24
+        },
+        "fpr": {
+          "denominator": 100,
+          "numerator": 76
+        },
+        "precision": {
+          "denominator": 152,
+          "numerator": 76
+        },
+        "recall": {
+          "denominator": 100,
+          "numerator": 76
+        }
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "f1": 0.6031746031746031,
+        "fnr": 0.24,
+        "fpr": 0.76,
+        "precision": 0.5,
+        "recall": 0.76
+      },
+      "roc_auc": 0.5184,
+      "scores": {
+        "count": 200,
+        "flagged": 152,
+        "flagged_fraction": 0.76,
+        "max": 0.06147494387870778,
+        "median": -0.05571397107185083,
+        "min": -0.09924704029003184
+      },
+      "tn": 24,
+      "tp": 76
+    }
+  },
+  "protocol_version": "1.0.0",
+  "reference_model": {
+    "contamination": 0.1,
+    "feature_names": [
+      "evidence_count",
+      "severity_high",
+      "rule_auth",
+      "rule_ot",
+      "rule_malware"
+    ],
+    "n_estimators": 100,
+    "random_state": 42,
+    "training_seed": 42,
+    "training_vectors": 500
+  },
+  "reference_model_source_sha256": "2cb4e39e93325b61c57257965b25fdfeff66bc6e9bc095b90c48fb00ba2d337a",
+  "report_schema_version": "1.0.0"
+}
