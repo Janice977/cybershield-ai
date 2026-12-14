@@ -282,10 +282,14 @@ e datasets devidamente identificados e versionados.
 - [x] Conferência dos dois relatórios JSON exportados pela demonstração.
 - [x] Verificação visual da ausência de opção de upload na interface pública.
 
-A Release está publicada. A atualização documental pós-lançamento e a
-correção do link da auditoria nas notas da Release são atividades de
-encerramento, sem alteração da tag ou do código de detecção.
-A revisão integral de avisos dos workflows não foi comprovada neste registro.
+A Release está publicada. A atualização documental pós-lançamento foi
+integrada pelo [PR #25](https://github.com/Janice977/cybershield-ai/pull/25),
+com quatro checks aprovados antes do merge. No commit `0c5ac7e` da main,
+os workflows de testes (execução 78), Bandit (execução 33) e avaliação
+científica (execução 39) foram aprovados. A mantenedora informou a correção
+das notas da Release e a exclusão das duas branches integradas da v3.4.0.
+A tag de lançamento permanece distinta do commit pós-merge. A revisão
+integral de avisos dos workflows não foi comprovada neste registro.
 
 ### 3.9. Evidências funcionais pós-lançamento
 
@@ -320,7 +324,13 @@ de eficácia operacional nem reavaliação independente do modelo de IA.
 
 ## 4. v3.5.0 — Explainable AI & SOC Analytics
 
-**Status: planejada.**
+**Status: planejamento técnico e científico iniciado em 14/12/2026.**
+
+A v3.4.0 permanece como versão oficial publicada. Os requisitos abaixo
+constituem propostas de trabalho, não funcionalidades já implementadas.
+O foco é avaliar e explicar os alertas existentes, melhorar a triagem
+SOC e fortalecer a rastreabilidade, sem ampliar prematuramente o escopo.
+Utilizar ferramentas gratuitas e componentes Open Source existentes.
 
 ### 4.1. Pesquisa e aprimoramento da detecção
 
@@ -375,6 +385,120 @@ independente, reduzindo o risco de conclusões enviesadas.
 
 Nenhuma meta de melhoria deverá ser declarada
 como atingida sem resultados experimentais verificáveis.
+
+### 4.5. Backlog priorizado e critérios de aceitação
+
+Os identificadores abaixo são internos ao planejamento desta versão,
+não números de Issues ou Pull Requests já criados no GitHub.
+P0 indica pré-requisito; P1, entrega prioritária; P2, estudo condicionado
+à disponibilidade de recursos e aos resultados das etapas anteriores.
+
+| ID | Prioridade | Entrega proposta | Critério de aceitação |
+|---|---|---|---|
+| CS35-01 | P0 | Protocolo experimental | Escopo, unidade de avaliação, hipóteses, métricas, parâmetros, separação dos dados e limitações documentados antes dos experimentos. |
+| CS35-02 | P0 | Avaliação do Isolation Forest | Conjunto sintético de teste reservado, rótulos definidos sem consultar as previsões do modelo, comparação com referência simples e relatório versionado. |
+| CS35-03 | P1 | Explicabilidade local | Explicações vinculadas ao alerta e às cinco características do modelo, com método, referência e limitações documentados; testes de coerência. |
+| CS35-04 | P1 | Qualidade do motor de regras | Diagnóstico dos FP e FN históricos, conjunto adicional de teste e comparação com a referência sob condições equivalentes. |
+| CS35-05 | P1 | SOC Analytics | Evidências, hipóteses, severidade e orientação de revisão humana diferenciadas; mapeamentos ATT&CK revisados com referências. |
+| CS35-06 | P1 | Exportações JSON e CSV | Origem dos dados, versão, IDs, evidências, pontuações e explicações quando disponíveis; compatibilidade e proteção contra fórmulas em CSV testadas. |
+| CS35-07 | P1 | Governança | Model Card e matriz de riscos atualizados; riscos residuais avaliados no escopo da versão, com justificativas e pendências registradas. |
+| CS35-08 | P0 | Qualidade e lançamento | Testes, análise estática, auditoria de dependências, evidências científicas e documentação revisados; validação da demonstração após publicação. |
+| CS35-09 | P2 | Estudos adicionais | Comparação de modelos e estratégias de model drift, somente se houver dados, critérios e recursos adequados. |
+
+### 4.6. Protocolo de avaliação da IA
+
+A avaliação do motor de regras e a avaliação do Isolation Forest são
+experimentos distintos. O dataset histórico v1.0.0 do motor de regras
+não constitui, por si só, um conjunto independente de teste da IA.
+
+- Registrar a implementação de referência, versões das dependências,
+  cinco características, parâmetros, sementes e origem dos dados.
+- Definir a unidade de análise da IA como alerta produzido pelo motor
+  de regras, distinguindo o rótulo de anomalia do rótulo de ataque.
+- Criar cenários sintéticos e rótulos justificados antes de observar as
+  pontuações; separar treinamento, desenvolvimento e teste reservado.
+- Evitar duplicatas e variantes do mesmo cenário entre conjuntos; manter
+  o conjunto reservado fora do ajuste de hiperparâmetros e limiares.
+- Avaliar o modelo de referência sem alterar seus parâmetros; documentar
+  qualquer alternativa e os ajustes feitos somente no desenvolvimento.
+- Registrar a distribuição de classes, resultados por categoria, matriz
+  de confusão, Precision, Recall, F1, FPR e FNR; sinalizar métricas
+  indefinidas quando seus denominadores forem zero.
+- Quando houver ambas as classes e pontuações adequadas, calcular também
+  PR-AUC (indicando a definição utilizada) e ROC-AUC, com o sentido da
+  pontuação de anomalia explicitado.
+- Comparar com uma referência simples, por exemplo, um critério baseado
+  na severidade, sob o mesmo conjunto e os mesmos rótulos.
+- Gerar relatório com identificador e SHA-256 do dataset, parâmetros,
+  versões, resultados, erros e limitações. Documentar a reprodutibilidade.
+
+A independência aqui refere-se à separação dos dados e ao protocolo,
+não a uma auditoria ou validação por terceiros. Mesmo um resultado
+favorável em dados sintéticos não demonstra eficácia operacional.
+A IA não identifica ataques que o motor de regras deixou de alertar.
+A pontuação não representa probabilidade de ataque ou risco calibrado.
+
+### 4.7. Explicabilidade, triagem e exportações
+
+Investigar inicialmente explicações por perturbação de características
+em relação a uma referência explícita, antes de adotar dependências
+adicionais. Perturbações devem respeitar combinações válidas de categorias
+e faixas de valores. Registrar a diferença de pontuação, não atribuir
+causalidade nem alegar contribuição aditiva sem validação do método.
+
+Critérios de aceitação:
+
+- Vincular explicações e resultados ao identificador estável do alerta.
+- Distinguir fatos observados, hipóteses das regras, resultado do modelo
+  e recomendações de triagem; manter revisão humana pendente quando aplicável.
+- Testar entradas ausentes, casos-limite e estabilidade das explicações
+  sob condições equivalentes. Indicar quando a explicação não está disponível.
+- Preservar o histórico agregado sem dados brutos ou identificadores
+  sensíveis; documentar o esquema e a compatibilidade dos relatórios.
+- Registrar a origem sintética de forma explícita na demonstração.
+  Exportar pontuação e indicação de anomalia por alerta quando calculadas;
+  não inventar valores para resultados ausentes.
+- Testar CSV com caracteres de fórmula e dados de entrada não confiáveis.
+- Preservar uploads desabilitados na demonstração pública e a ausência de
+  ações automáticas críticas. Não adicionar chamadas a APIs externas nesta fase.
+
+### 4.8. Qualidade do motor de regras e metas de pesquisa
+
+Preservar o dataset, a baseline e os relatórios históricos v1.0.0.
+Utilizá-los para diagnóstico de erros e regressões, não como prova de
+melhoria em amostra independente. Para comparar versões, executar os
+motores de referência e candidato sobre o mesmo novo conjunto reservado,
+com parâmetros e unidades de avaliação previamente definidos.
+Relatar efeitos entre regras separadamente da avaliação por regra-alvo.
+
+O Plano Diretor registra metas preliminares de Precision e Recall >= 90%,
+F1 >= 0,90, FPR <= 5% e cobertura de testes >= 85% no escopo declarado.
+São referências aspiracionais, não resultados já alcançados nem metas
+garantidas para a v3.5.0. Critérios quantitativos de cada experimento
+serão definidos no protocolo antes da abertura do conjunto reservado.
+Resultados desfavoráveis devem permanecer documentados; eventual não
+atingimento das metas exige análise e decisão justificada sobre o escopo.
+
+### 4.9. Sequência de implementação e critérios de lançamento
+
+- [ ] 11.1 — Integrar o planejamento e definir o protocolo experimental.
+- [ ] 11.2 — Criar os conjuntos de avaliação e avaliar o Isolation Forest.
+- [ ] 11.3 — Implementar e testar explicações experimentais.
+- [ ] 11.4 — Investigar erros das regras e avaliar alterações propostas.
+- [ ] 11.5 — Aprimorar triagem e análise SOC.
+- [ ] 11.6 — Implementar e testar as exportações e a rastreabilidade.
+- [ ] 11.7 — Atualizar governança, avaliar riscos residuais e revisar controles.
+- [ ] 11.8 — Consolidar testes, documentação e evidências de lançamento.
+
+Cada alteração deverá ser revisada em Pull Request, com testes em Python
+3.11 e 3.12, Bandit e avaliação científica conforme os workflows do
+projeto. A auditoria de dependências deverá ser executada antes do
+lançamento. Falhas, riscos não tratados e resultados científicos
+insuficientes devem ser analisados antes de decidir pelo avanço.
+A versão oficial somente será alterada na preparação do lançamento,
+após revisão dos critérios e evidências. A validação pública continuará
+restrita a dados sintéticos. CTI, Adaptive RAG, gestão persistente de
+casos e ações autônomas não integram o escopo imediato desta versão.
 
 ## 5. v3.6.0 — Incident Response & Privacy
 
@@ -601,4 +725,4 @@ Defesa inteligente. IA responsável. Governança confiável.
 
 **Licença:** MIT
 
-**Última atualização:** 11/12/2026 (revisão pós-lançamento)
+**Última atualização:** 14/12/2026 (planejamento técnico da v3.5.0)
