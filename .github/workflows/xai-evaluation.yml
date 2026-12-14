@@ -1,0 +1,131 @@
+name: Avaliacao experimental de Explainable AI
+
+# Manual diagnostic experiment; does not publish or replace historical baselines.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  xai-evaluation:
+    name: Fidelidade e reprodutibilidade de XAI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONHASHSEED: '0'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Registrar e verificar entradas congeladas
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/xai-evaluation"
+          mkdir -p "$output_dir"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$GITHUB_SHA" > "$output_dir/commit.txt"
+          cat > "$output_dir/frozen-sha256.txt" <<'HASHES'
+          f010aff653f4506b0d07acea5ad4878f353c93b4013ace813361f04bb9d67bc1  data/anomaly_evaluation_v1.0.0.json
+          ec09770990a1ea3d4f24624ee578fbfb97102adfad4b10e725d700c7932c6346  reports/anomaly_evaluation_v1.0.0.json
+          2cb4e39e93325b61c57257965b25fdfeff66bc6e9bc095b90c48fb00ba2d337a  src/anomaly.py
+          HASHES
+          sha256sum -c "$output_dir/frozen-sha256.txt"
+          sha256sum src/explainability.py src/xai_evaluation.py src/anomaly_evaluation.py requirements.txt > "$output_dir/source-sha256.txt"
+
+      - name: Instalar dependencias e registrar ambiente
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/xai-evaluation"
+          python -m pip install -r requirements.txt
+          python -m pip freeze > "$output_dir/dependencies.txt"
+          python -m pip check
+
+      - name: Executar avaliacao XAI em dois processos
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/xai-evaluation"
+          python -m src.xai_evaluation \
+            --dataset data/anomaly_evaluation_v1.0.0.json \
+            --baseline reports/anomaly_evaluation_v1.0.0.json \
+            --output "$output_dir/xai_evaluation_v1.0.0.json" \
+            --commit "$GITHUB_SHA"
+          python -m src.xai_evaluation \
+            --dataset data/anomaly_evaluation_v1.0.0.json \
+            --baseline reports/anomaly_evaluation_v1.0.0.json \
+            --output "$output_dir/xai_evaluation_repeat.json" \
+            --commit "$GITHUB_SHA"
+
+      - name: Comparar relatorios e registrar reprodutibilidade
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/xai-evaluation"
+          (cd "$output_dir" && sha256sum xai_evaluation_v1.0.0.json xai_evaluation_repeat.json) | tee "$output_dir/report-sha256.txt"
+          if cmp -s "$output_dir/xai_evaluation_v1.0.0.json" "$output_dir/xai_evaluation_repeat.json"; then
+            echo 'PASS: byte-identical reports from two processes in the same environment.' | tee "$output_dir/reproducibility.txt"
+          else
+            echo 'FAIL: reports differ; inspect the artifacts.' | tee "$output_dir/reproducibility.txt"
+            exit 1
+          fi
+
+      - name: Exibir resumo e verificar criterios de aceitacao
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/xai-evaluation/xai_evaluation_v1.0.0.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          overall = report['overall']
+          print(json.dumps({key: report[key] for key in (
+              'method', 'engine_version', 'commit_supplied_by_operator',
+              'sha256', 'environment', 'historical_environment',
+              'files_unchanged', 'same_environment_no_regression',
+              'overall', 'by_group', 'by_rule', 'passed', 'limitations',
+          )}, ensure_ascii=False, indent=2))
+          if not (report['passed'] is True and report['files_unchanged'] is True
+                  and report['same_environment_no_regression'] is True
+                  and overall['cases'] == overall['available'] == 240
+                  and overall['contrasts'] == overall['valid_contrasts'] == 720
+                  and not overall['failed_checks']):
+              raise SystemExit('FAIL: XAI acceptance criteria not met.')
+          PY
+
+      - name: Confirmar preservacao das entradas
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/xai-evaluation"
+          {
+            sha256sum -c "$output_dir/frozen-sha256.txt"
+            sha256sum -c "$output_dir/source-sha256.txt"
+            git diff --exit-code HEAD -- data/anomaly_evaluation_v1.0.0.json reports/anomaly_evaluation_v1.0.0.json src/anomaly.py src/explainability.py src/xai_evaluation.py src/anomaly_evaluation.py requirements.txt
+            echo 'PASS: protected inputs unchanged.'
+          } | tee "$output_dir/integrity.txt"
+
+      - name: Preservar evidencias experimentais
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cybershield-xai-evaluation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/xai-evaluation/
+          retention-days: 30
+          if-no-files-found: error
