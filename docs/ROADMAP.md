@@ -324,10 +324,16 @@ de eficácia operacional nem reavaliação independente do modelo de IA.
 
 ## 4. v3.5.0 — Explainable AI & SOC Analytics
 
-**Status: planejamento técnico e científico iniciado em 14/12/2026.**
+**Status: em desenvolvimento. Planejamento iniciado em 14/12/2026;
+revisão de progresso em 15/12/2026. Entregas experimentais das etapas
+11.1 a 11.3 registradas; fechamento documental da 11.3 condicionado à
+integração e aos checks deste Roadmap.**
 
-A v3.4.0 permanece como versão oficial publicada. Os requisitos abaixo
-constituem propostas de trabalho, não funcionalidades já implementadas.
+A v3.4.0 permanece como versão oficial publicada. A branch main contém
+entregas em desenvolvimento da v3.5.0, sem nova tag ou release registrada
+nesta revisão. Os requisitos das seções 4.1 a 4.9 preservam o planejamento
+original; os resultados efetivamente observados e as pendências estão
+identificados nas seções 4.10 a 4.14.
 O foco é avaliar e explicar os alertas existentes, melhorar a triagem
 SOC e fortalecer a rastreabilidade, sem ampliar prematuramente o escopo.
 Utilizar ferramentas gratuitas e componentes Open Source existentes.
@@ -481,9 +487,13 @@ atingimento das metas exige análise e decisão justificada sobre o escopo.
 
 ### 4.9. Sequência de implementação e critérios de lançamento
 
-- [ ] 11.1 — Integrar o planejamento e definir o protocolo experimental.
-- [ ] 11.2 — Criar os conjuntos de avaliação e avaliar o Isolation Forest.
-- [ ] 11.3 — Implementar e testar explicações experimentais.
+- [x] 11.1 — Integrar o planejamento e definir o protocolo experimental.
+- [x] 11.2 — Criar os conjuntos de avaliação e avaliar o Isolation Forest
+  (baseline diagnóstica sintética; não implica atingir metas nem validação externa).
+- [x] 11.3 — Implementar e testar explicações experimentais
+  (escopo de desenvolvimento e avaliação sintética; fechamento deste marco
+  efetivo somente após integração do presente Roadmap e checks pós-merge;
+  pendências de interface e pesquisa registradas abaixo).
 - [ ] 11.4 — Investigar erros das regras e avaliar alterações propostas.
 - [ ] 11.5 — Aprimorar triagem e análise SOC.
 - [ ] 11.6 — Implementar e testar as exportações e a rastreabilidade.
@@ -499,6 +509,270 @@ A versão oficial somente será alterada na preparação do lançamento,
 após revisão dos critérios e evidências. A validação pública continuará
 restrita a dados sintéticos. CTI, Adaptive RAG, gestão persistente de
 casos e ações autônomas não integram o escopo imediato desta versão.
+
+### 4.10. Etapas 11.1 e 11.2 — planejamento e avaliação do Isolation Forest
+
+O planejamento da v3.5.0 foi integrado pelo [PR #26](https://github.com/Janice977/cybershield-ai/pull/26).
+A avaliação experimental do Isolation Forest foi realizada em 14/12/2026,
+sem reajuste do modelo de referência com o conjunto de avaliação.
+
+| PR | Entrega |
+|---|---|
+| [#27](https://github.com/Janice977/cybershield-ai/pull/27) | Protocolo de avaliação da IA |
+| [#28](https://github.com/Janice977/cybershield-ai/pull/28) | Dataset sintético de avaliação |
+| [#29](https://github.com/Janice977/cybershield-ai/pull/29) | Avaliador e testes específicos |
+| [#30](https://github.com/Janice977/cybershield-ai/pull/30) | Workflow experimental dedicado |
+| [#31](https://github.com/Janice977/cybershield-ai/pull/31) | Baseline da IA — merge `1576b7d` |
+| [#32](https://github.com/Janice977/cybershield-ai/pull/32) | Documentação dos resultados — merge `bbe9607` |
+| [#33](https://github.com/Janice977/cybershield-ai/pull/33) | Model Card v1.1.0 — merge `db8da8a` |
+
+O experimento incluiu 200 casos principais, balanceados entre contextos
+típicos e atípicos, e 40 desafios sem rótulo conclusivo. Os rótulos são
+contextuais e não constituem verdade de referência de ataques. Os desafios
+não entram nas métricas de classificação.
+
+| Indicador | Resultado nos 200 casos principais |
+|---|---:|
+| TP / TN / FP / FN | 76 / 24 / 76 / 24 |
+| Accuracy | 50,00% |
+| Precision | 50,00% |
+| Recall | 76,00% |
+| F1 | 0,603175 |
+| FPR | 76,00% |
+| FNR | 24,00% |
+| ROC-AUC | 0,518400 |
+| Average Precision | 0,511279 |
+| Casos com vetores de rótulos conflitantes | 184/200 (92%) |
+| Limite empírico retrospectivo por vetor | 108/200 (54%) |
+
+Nos desafios, 28/40 foram sinalizados, sem interpretação de acerto.
+As metas preliminares de desempenho contextual não foram atingidas.
+O limite empírico de 54% é específico deste conjunto e da representação
+atual de cinco características. Não é uma métrica de generalização.
+A avaliação do motor de regras (seção 3.6) continua separada.
+
+O [workflow de referência](https://github.com/Janice977/cybershield-ai/actions/runs/49357496183)
+registrou sucesso no commit `54787fb`, com repetibilidade no ambiente
+observado, conforme documentação. A separação metodológica dos dados
+sintéticos não equivale a validação por terceiros ou em produção.
+A confirmação de todos os critérios do backlog CS35-02, inclusive a
+comparação formal com uma referência simples, deve ser revista antes
+do fechamento da versão; não se presume sua satisfação integral.
+
+Referências: [protocolo](ANOMALY_EVALUATION_PROTOCOL.md),
+[resultados](ANOMALY_EVALUATION_RESULTS.md),
+[dataset](../data/anomaly_evaluation_v1.0.0.json) e
+[baseline da IA](../reports/anomaly_evaluation_v1.0.0.json).
+
+### 4.11. Etapa 11.3 — Explainable AI experimental
+
+A camada de explicabilidade utiliza o método
+`reference_block_perturbation_v1`, com referência fixa `[2, 0, 1, 0, 0]`
+e três contrastes hipotéticos independentes no procedimento: contagem
+de evidências, severidade alta e categoria da regra (bloco one-hot).
+Cada contraste parte do vetor original e substitui somente o bloco
+correspondente. O delta é o score hipotético menos o score original.
+A classificação usa a previsão do modelo, sem arredondamento.
+O método não é SHAP, LIME, atribuição causal ou decomposição aditiva.
+
+| PR | Entrega | Commit de integração |
+|---|---|---|
+| [#34](https://github.com/Janice977/cybershield-ai/pull/34) | Protocolo XAI | `e69b5a8` |
+| [#35](https://github.com/Janice977/cybershield-ai/pull/35) | Explicador e testes | `e668d43` |
+| [#36](https://github.com/Janice977/cybershield-ai/pull/36) | Avaliador XAI e testes | `1798636` |
+| [#37](https://github.com/Janice977/cybershield-ai/pull/37) | Workflow experimental XAI | `2280fcb` |
+| [#38](https://github.com/Janice977/cybershield-ai/pull/38) | Baseline XAI versionada | `ec2ffb7` |
+| [#39](https://github.com/Janice977/cybershield-ai/pull/39) | Documentação dos resultados XAI | `ebf9752` |
+| [#40](https://github.com/Janice977/cybershield-ai/pull/40) | Painel experimental no Streamlit | `9494f62` |
+| [#41](https://github.com/Janice977/cybershield-ai/pull/41) | Model Card v1.2.0 | `5217e9f` |
+| [#42](https://github.com/Janice977/cybershield-ai/pull/42) | Matriz de riscos v1.1.0 | `73de334` |
+| [#43](https://github.com/Janice977/cybershield-ai/pull/43) | Política de IA responsável v1.1.0 | `8448377` |
+
+#### 4.11.1. Baseline científica da XAI
+
+A avaliação diagnóstica reutilizou os 240 alertas históricos da IA,
+sem reajuste dos parâmetros, regras ou referência. O relatório registra
+motor v3.4.0, commit experimental `2280fcb` e tolerância absoluta de
+`1e-12` para comparação dos scores.
+
+| Indicador | Resultado |
+|---|---:|
+| Explicações disponíveis | 240/240 (100%) |
+| Contrastes válidos | 720/720 (100%) |
+| Scores históricos correspondentes | 240/240 (100%) |
+| Classificações históricas correspondentes | 240/240 (100%) |
+| Vetores observados com suporte exato | 212/240 (88,33%) |
+| Contrastes com suporte exato | 678/720 (94,17%) |
+| Contrastes sem suporte exato | 42/720 (5,83%) |
+| Mudanças hipotéticas de classificação | 324/720 (45%) |
+| Deltas zero na tolerância | 150/720 (20,83%) |
+| Falhas registradas nas verificações | 0 |
+
+| Regra | Casos | Contrastes válidos | Suporte exato | Mudanças de classe |
+|---|---:|---:|---:|---:|
+| CSAI-001 | 50 | 150/150 | 150/150 | 0 |
+| CSAI-002 | 50 | 150/150 | 108/150 | 44 |
+| CSAI-003 | 70 | 210/210 | 210/210 | 140 |
+| CSAI-004 | 70 | 210/210 | 210/210 | 140 |
+
+Os 42 contrastes sem suporte exato pertencem à CSAI-002. Suporte é
+coincidência com vetores da amostra sintética de treinamento, não certeza,
+probabilidade, plausibilidade operacional ou medida calibrada de confiança.
+Mudanças de classe são hipotéticas e não corrigem falsos positivos,
+não modificam alertas nem justificam ações automáticas. A consistência
+numérica não equivale à acurácia de detecção nem à utilidade para analistas.
+
+#### 4.11.2. Repetibilidade e integridade das evidências
+
+| Execução XAI (14/12/2026) | Duração | Resultado registrado |
+|---|---:|---|
+| [#1 — 49381321588](https://github.com/Janice977/cybershield-ai/actions/runs/49381321588) | 42 s | Success |
+| [#2 — 49381430569](https://github.com/Janice977/cybershield-ai/actions/runs/49381430569) | 59 s | Success |
+
+Nesta revisão documental foram conferidos os dois ZIPs locais: ambos
+passaram no teste de CRC; os dois JSONs de cada ZIP são idênticos byte a
+byte. Entre as execuções, os objetos JSON são iguais após excluir
+somente `environment.platform` em memória. A cópia local da baseline
+XAI coincide byte a byte com os relatórios da execução #1. As versões
+de bibliotecas registradas nos JSONs são iguais. A diferença de plataforma
+não permite afirmar identidade binária entre execuções ou equivalência
+universal de ambientes.
+
+SHA-256 recalculados das cópias locais dos relatórios históricos:
+
+| Relatório | SHA-256 |
+|---|---|
+| IA v1.0.0 | `ec09770990a1ea3d4f24624ee578fbfb97102adfad4b10e725d700c7932c6346` |
+| XAI v1.0.0 | `e6ba70a5f0f9265668f0564475f8175aabd3480b916659754c996e4d31d04958` |
+
+Não houve nova execução do modelo, revalidação do dataset original ou
+atestação independente dos arquivos remotos nesta revisão do Roadmap.
+Preservar os relatórios históricos; novas execuções devem usar caminhos
+de saída distintos, sem otimização retrospectiva do conjunto congelado.
+
+Referências: [protocolo XAI](XAI_PROTOCOL.md),
+[resultados XAI](XAI_EVALUATION_RESULTS.md),
+[baseline XAI](../reports/xai_evaluation_v1.0.0.json),
+[explicador](../src/explainability.py),
+[avaliador](../src/xai_evaluation.py) e
+[workflow](../.github/workflows/xai-evaluation.yml).
+A seção de próximas entregas do documento de resultados XAI registra o
+estado histórico anterior à integração do painel e da governança;
+o progresso posterior é registrado aqui e no Model Card v1.2.0.
+
+#### 4.11.3. Validação demonstrativa no Streamlit — 15/12/2026
+
+O painel XAI foi integrado no PR #40, sem publicação de uma nova release.
+A interface experimental permite habilitar a explicação, selecionar o
+alerta e inspecionar pontuações, referência, suporte sintético e contrastes.
+A conferência manual das capturas demonstrativas registrou os resultados
+abaixo, na precisão exibida, em relação à baseline.
+
+| Regra | Score original (aprox.) | Delta evidências | Delta severidade | Delta categoria |
+|---|---:|---:|---:|---:|
+| CSAI-001 | 0,061475 | 0,1372 | 0,0000 | 0,0000 |
+| CSAI-002 | 0,051892 | 0,0341 | 0,0878 | 0,0000 |
+| CSAI-003 | -0,055714 | 0,0089 | 0,1346 | 0,0884 |
+| CSAI-004 | -0,099247 | 0,0130 | 0,1741 | 0,1319 |
+
+Quatro alertas e 12 contrastes foram numericamente conferidos. A escala
+do gráfico CSAI-002 apareceu parcialmente recortada em uma captura;
+permanece necessária uma nova evidência visual específica. A mantenedora
+confirmou genericamente as verificações finais da interface, incluindo
+restrição de upload público, downloads existentes e desativação do painel,
+sem comprovação independente adicional nesta revisão. Não foi verificado
+novo exportador específico de XAI; sua avaliação permanece no escopo 11.6.
+A demonstração não constitui teste completo de segurança, usabilidade,
+utilidade operacional ou validação de dados reais.
+
+### 4.12. Governança e evidências de integração
+
+| Documento | Versão | PR |
+|---|---|---|
+| [Model Card](MODEL_CARD.md) | 1.2.0 | #41 |
+| [Matriz de Gestão de Riscos](RISK_MATRIX.md) | 1.1.0 | #42 |
+| [Política de IA Responsável](RESPONSIBLE_AI_POLICY.md) | 1.1.0 | #43 |
+
+As revisões registram limitações, privacidade, supervisão humana,
+restrições de finalidade e integridade científica. A matriz registra 29
+riscos inerentes e 29 controles em diferentes estados de implementação,
+documentação ou planejamento. Pontuações qualitativas são preliminares;
+riscos residuais continuam pendentes de avaliação. A revisão humana é
+requisito de governança, não mecanismo técnico obrigatório de aprovação.
+
+Resultados pós-merge registrados pela mantenedora no GitHub Actions:
+
+| PR | Commit | Testes | Bandit | Avaliação de detecção |
+|---|---|---:|---:|---:|
+| #40 | `9494f62` | #111 — 52 s | #66 — 10 s | #72 — 12 s |
+| #41 | `5217e9f` | #113 — 1m 2s | #68 — 11 s | #74 — 11 s |
+| #42 | `73de334` | #115 — 57 s | #70 — 11 s | #76 — 13 s |
+| #43 | `8448377` | #117 — 50 s | #72 — 13 s | #78 — 9 s |
+
+Todos os workflows desta tabela foram informados como concluídos com
+sucesso. A auditoria agendada de dependências #10 também foi informada
+como bem-sucedida em 15/12/2026, antes dos merges acima; não substitui
+a auditoria da versão candidata. Os status não comprovam quantidade de
+testes, ausência absoluta de vulnerabilidades ou eficácia dos controles.
+A avaliação de detecção é distinta do workflow manual experimental de XAI.
+[Histórico da main](https://github.com/Janice977/cybershield-ai/actions?query=branch%3Amain).
+
+### 4.13. Situação do backlog e pendências para o lançamento
+
+Os critérios originais da seção 4.5 permanecem válidos. O fechamento de
+um marco de desenvolvimento não equivale à aprovação integral de todos
+os critérios de aceitação ou à prontidão para produção.
+
+| ID | Situação em 15/12/2026 |
+|---|---|
+| CS35-01 | Planejamento e protocolos integrados. |
+| CS35-02 | Avaliação diagnóstica sintética concluída; metas não atingidas, revisão dos demais critérios e validação independente pendentes. |
+| CS35-03 | Explicador, testes, baseline e painel integrados; revisão visual específica CSAI-002 e critérios de associação/exportação a conferir antes do lançamento. |
+| CS35-04 | Próxima etapa 11.4; investigação e comparação ainda pendentes. |
+| CS35-05 | Planejado; etapa 11.5. |
+| CS35-06 | Planejado como entrega da etapa 11.6; funcionalidades anteriores preservadas. |
+| CS35-07 | Documentos de XAI atualizados; avaliação de riscos residuais e eficácia de controles pendente na etapa 11.7. |
+| CS35-08 | Checks intermediários aprovados; validação e auditoria final pendentes na etapa 11.8. |
+| CS35-09 | Estudos condicionais, sem conclusão declarada. |
+
+Pendências a manter rastreáveis:
+
+- Reconfirmar escala gráfica do CSAI-002 e repetir a validação funcional
+  completa, incluindo estados indisponíveis, vínculo ao alerta, downloads
+  e restrições públicas, antes da publicação.
+- Revisar o cumprimento dos critérios de avaliação da IA, incluindo a
+  referência simples de comparação, sem alterar a baseline histórica.
+- Investigar representação contextual, estabilidade fora do conjunto
+  histórico, generalização, utilidade para analistas e model drift em
+  estudos separados e autorizados. Não presumir conclusão desses estudos.
+- Avaliar eficácia dos controles e riscos residuais na etapa 11.7;
+  registrar decisões e pendências sem reduzir pontuações arbitrariamente.
+- Realizar auditoria de dependências e validação final no escopo da versão
+  candidata. Manter o uso experimental, sem ampliação da finalidade.
+
+Com o merge e a aprovação pós-merge deste Roadmap, três das oito etapas
+principais da v3.5.0 estarão encerradas no escopo de desenvolvimento
+previsto (37,5% por contagem de etapas, não por esforço ou prontidão).
+A conclusão da 11.3 não encerra as pendências acima.
+
+### 4.14. Próxima etapa — 11.4: qualidade do motor de regras
+
+Iniciar a investigação dos erros históricos do motor de regras somente
+após o fechamento documental da etapa 11.3. A sequência proposta é:
+
+1. Preservar os 16 cenários, os relatórios e a baseline histórica v1.0.0.
+2. Diagnosticar os quatro falsos positivos e os quatro falsos negativos
+   históricos por regra-alvo, evidência, contexto e qualidade da telemetria.
+3. Definir protocolo e critérios de comparação antes de avaliar alterações.
+4. Elaborar novos cenários sintéticos de desenvolvimento e conjunto
+   reservado, distinguindo atividades legítimas, condições suspeitas,
+   telemetria incompleta e casos inconclusivos, sem dados reais sensíveis.
+5. Avaliar referência e candidato sob condições equivalentes, documentar
+   efeitos entre regras e não esconder regressões ou resultados negativos.
+6. Revisar testes, evidências e documentação antes de propor integração.
+
+Não se declara nenhuma melhoria do motor nesta atualização documental.
+As etapas 11.5 a 11.8 permanecem planejadas, assim como as versões futuras.
 
 ## 5. v3.6.0 — Incident Response & Privacy
 
@@ -725,4 +999,5 @@ Defesa inteligente. IA responsável. Governança confiável.
 
 **Licença:** MIT
 
-**Última atualização:** 14/12/2026 (planejamento técnico da v3.5.0)
+**Última atualização:** 15/12/2026 (entregas experimentais da IA e XAI,
+revisão de governança e transição para a etapa 11.4)
