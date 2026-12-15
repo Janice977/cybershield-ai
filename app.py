@@ -10,6 +10,7 @@ import streamlit as st
 
 from src.engine import read_events, detect, triage, export_report
 from src.anomaly import score_alerts
+from src.explainability import explain_alert
 from src.version import VERSION
 from src.processing_trace import record_step
 from src.upload_security import uploads_enabled, validate_upload, SAFE_UPLOAD_ERROR
@@ -42,6 +43,8 @@ with st.expander("🏛️ Segurança, governança e avaliação científica"):
         f"**Documentação e transparência**\n\n"
         f"- [Avaliação científica]({REPOSITORY_URL}/blob/main/docs/EVALUATION.md)\n"
         f"- [Model Card]({REPOSITORY_URL}/blob/main/docs/MODEL_CARD.md)\n"
+        f"- [Protocolo de XAI]({REPOSITORY_URL}/blob/main/docs/XAI_PROTOCOL.md)\n"
+        f"- [Resultados experimentais de XAI]({REPOSITORY_URL}/blob/main/docs/XAI_EVALUATION_RESULTS.md)\n"
         f"- [Matriz de riscos]({REPOSITORY_URL}/blob/main/docs/RISK_MATRIX.md)\n"
         f"- [Política de IA Responsável]({REPOSITORY_URL}/blob/main/docs/RESPONSIBLE_AI_POLICY.md)\n"
         f"- [Plano Diretor Estratégico]({REPOSITORY_URL}/blob/main/MASTER_PLAN.md)\n"
@@ -231,6 +234,135 @@ if alerts:
     )
 else:
     st.info("Sem alertas das regras para pontuar nesta demonstração.")
+
+# Explainable AI: análise local sob demanda, sem alterar alertas ou relatórios.
+st.subheader("🧠 Explainable AI — sensibilidade local experimental")
+st.caption(
+    "Análise de um alerta por vez, com o mesmo Isolation Forest e uma referência "
+    "sintética fixa. Os contrastes são hipóteses matemáticas, não evidências reais, "
+    "causas de ataques ou recomendações de mudança de prioridade."
+)
+if not alerts:
+    st.info("Nenhum alerta disponível para explicação.")
+elif st.checkbox("Exibir explicação experimental de um alerta", key="xai_enabled"):
+    selected_index = st.selectbox(
+        "Selecionar alerta para análise XAI",
+        options=list(range(len(alerts))),
+        format_func=lambda i: f"Alerta {i + 1} · {alerts[i]['rule_id']}",
+        key="xai_selected_alert",
+    )
+    # A seleção usa posição e regra, sem expor entidade, IP ou ID do alerta.
+    try:
+        explanation = explain_alert(alerts[selected_index])
+    except (ValueError, TypeError, RuntimeError, OverflowError):
+        st.error(
+            "Explicação indisponível por falha no cálculo experimental. "
+            "As evidências e a triagem originais permanecem disponíveis."
+        )
+    else:
+        if explanation["status"] != "available":
+            reasons = {
+                "invalid_alert": "Alerta inválido.",
+                "missing_or_invalid_alert_id": "Identificador do alerta ausente ou inválido.",
+                "unknown_rule": "Regra não contemplada pelo método.",
+                "missing_or_invalid_severity": "Severidade ausente ou inválida.",
+                "missing_or_invalid_evidence_count": "Contagem de evidências ausente ou inválida.",
+                "invalid_feature_vector": "Vetor de características inválido.",
+            }
+            st.warning(
+                "Explicação indisponível: "
+                + reasons.get(explanation["reason"], "Entrada não suportada.")
+                + " Nenhuma conclusão adicional pode ser inferida."
+            )
+        else:
+            def xai_support(value):
+                return "Coincide" if value else "Sem coincidência"
+
+            def xai_prediction(value):
+                return "Anomalia (demo)" if value else "Não sinalizado (demo)"
+
+            score_col, ref_col, support_col = st.columns(3)
+            score_col.metric("Pontuação original", f"{explanation['decision_score']:.12g}")
+            ref_col.metric("Pontuação da referência", f"{explanation['reference_score']:.12g}")
+            support_col.metric(
+                "Suporte sintético observado",
+                xai_support(explanation["observed_in_training_support"]),
+            )
+            st.caption(
+                f"Classificação original: {xai_prediction(explanation['demo_anomaly'])} · "
+                f"Referência: {xai_prediction(explanation['reference_demo_anomaly'])} · "
+                f"Suporte da referência: {xai_support(explanation['reference_in_training_support'])}. "
+                "A pontuação negativa indica anomalia na demonstração; "
+                "a classificação utiliza a saída do modelo, sem arredondamento."
+            )
+            if not explanation["observed_in_training_support"]:
+                st.warning("O vetor observado não coincide exatamente com a amostra sintética.")
+            if not explanation["reference_in_training_support"]:
+                st.warning("O vetor de referência não coincide exatamente com a amostra sintética.")
+            if explanation["evidence_count_clipped"]:
+                st.warning("O extrator do modelo limitou a contagem de evidências a 100.")
+
+            st.markdown("**Características do modelo e referência fixa**")
+            st.dataframe(pd.DataFrame([
+                {"Característica": name, "Observado": value,
+                 "Referência": explanation["reference_features"][name]}
+                for name, value in explanation["features"].items()
+            ]), hide_index=True, use_container_width=True)
+
+            block_labels = {
+                "evidence_count": "Contagem de evidências",
+                "severity_high": "Severidade alta",
+                "rule_category": "Categoria da regra",
+            }
+            rows = [
+                {
+                    "Bloco": block_labels[c["block"]],
+                    "Pontuação hipotética": c["decision_score"],
+                    "Delta": c["delta"],
+                    "Classificação hipotética": xai_prediction(c["demo_anomaly"]),
+                    "Mudou classificação?": "Sim" if c["prediction_changed"] else "Não",
+                    "Suporte sintético": xai_support(c["in_training_support"]),
+                }
+                for c in explanation["contrasts"]
+            ]
+            contrasts = pd.DataFrame(rows)
+            st.markdown("**Contrastes hipotéticos independentes**")
+            st.caption(
+                "Cada bloco é substituído pelos valores da referência, mantendo os demais "
+                "inalterados. Delta = pontuação hipotética menos pontuação original. "
+                "Delta positivo indica menor atipicidade; negativo, maior atipicidade. "
+                "Diferenças absolutas de até 1e-12 são tratadas como não detectáveis. "
+                "Os deltas não são aditivos nem medem importância causal."
+            )
+            st.dataframe(contrasts, hide_index=True, use_container_width=True)
+            st.bar_chart(contrasts.set_index("Bloco")["Delta"])
+            if any(not c["in_training_support"] for c in explanation["contrasts"]):
+                st.warning(
+                    "Há contrastes sem coincidência na amostra sintética. "
+                    "São matematicamente válidos, mas requerem cautela adicional."
+                )
+            with st.expander("Consultar vetores hipotéticos e limitações de XAI"):
+                st.dataframe(pd.DataFrame([
+                    {"Bloco": block_labels[c["block"]], **c["hypothetical_features"]}
+                    for c in explanation["contrasts"]
+                ]), hide_index=True, use_container_width=True)
+                for limitation in explanation["limitations"]:
+                    st.write("• " + limitation)
+                st.caption(
+                    "Método: " + explanation["method"] + " · Esquema: "
+                    + explanation["schema_version"]
+                )
+            st.info(
+                "Revisão humana necessária: considere as evidências originais e o contexto "
+                "operacional. Suporte sintético não demonstra plausibilidade operacional. "
+                "Nenhuma ação automática é executada."
+            )
+    st.caption(
+        "A explicação sob demanda é separada do histórico de processamento e dos "
+        "relatórios existentes; não há nova exportação de XAI nesta etapa."
+    )
+else:
+    st.caption("Ative a opção acima para calcular a explicação local de um alerta.")
 
 # Baseline histórica: valores fixos, separados da execução atual.
 st.subheader("🔬 Avaliação científica e reprodutibilidade")
