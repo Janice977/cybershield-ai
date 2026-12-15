@@ -8,9 +8,12 @@
 | Projeto | CyberShield AI Community |
 | Autora | Janice Lira dos Santos |
 | Documento | Política de Inteligência Artificial Responsável |
-| Versão | 1.0.0 |
-| Data | 10/12/2026 |
-| Release de destino | v3.4.0 |
+| Versão | 1.1.0 |
+| Data da revisão | 15/12/2026 |
+| Primeira edição | 10/12/2026 |
+| Release oficial vigente | v3.4.0 |
+| Revisão documental de destino | v3.5.0 (em desenvolvimento) |
+| Estado | Experimental e educacional |
 | Classificação | Público |
 | Responsabilidade | Manutenção do projeto |
 
@@ -49,6 +52,8 @@ Abrange:
 - Geração de dados sintéticos.
 - Extração de características.
 - Pontuação de anomalias.
+- Explicabilidade local por contrastes hipotéticos (XAI).
+- Avaliação experimental de IA e XAI, incluindo a interface demonstrativa.
 - Processamento de alertas.
 - Relatórios e resultados experimentais.
 - Integrações futuras de inteligência artificial.
@@ -80,6 +85,15 @@ para compreender a natureza experimental dos resultados.
 A exposição das características utilizadas pelo modelo
 não equivale a uma explicação causal completa.
 
+A explicação local deverá informar o método, a referência,
+os blocos alterados, o sentido dos deltas, o suporte sintético,
+a classificação original e as limitações da representação.
+
+Não deverá apresentar contraste hipotético como causa de um
+incidente, importância causal ou recomendação de resposta.
+A ausência de explicação ou de suporte deverá ser comunicada
+explicitamente, sem valores inventados ou confiança artificial.
+
 ### 4.4 Supervisão humana
 
 Resultados de inteligência artificial deverão ser
@@ -109,6 +123,11 @@ documentadas e avaliadas.
 
 Não se presume ausência de viés apenas porque
 os dados de treinamento são sintéticos.
+
+A avaliação de colisões entre vetores e de diferenças de
+comportamento por regra deverá orientar a investigação de vieses.
+Essas análises não constituem auditoria de equidade demográfica;
+não há validação de equidade em populações reais.
 
 ### 4.8 Prestação de contas
 
@@ -145,6 +164,10 @@ O projeto não deverá ser utilizado como:
 - Mecanismo exclusivo de confirmação de incidentes.
 - Substituto de profissionais de segurança.
 - Solução validada para operações críticas de produção.
+- Mecanismo de reclassificação, descarte ou escalonamento automático
+  de alertas com base exclusiva em scores ou contrastes de XAI.
+- Instrumento de atribuição de culpa, intenção ou causalidade a pessoas
+  com base em características e pontuações experimentais.
 
 Essas diretrizes representam a política de uso responsável
 do projeto e não alteram os termos da licença MIT.
@@ -180,6 +203,54 @@ A pontuação não representa:
 Detalhes técnicos:
 
 [Model Card](MODEL_CARD.md)
+
+### 7.1. Governança da explicabilidade local (XAI)
+
+O método `reference_block_perturbation_v1` foi integrado na etapa 11.3.
+Ele utiliza a mesma referência experimental do Isolation Forest,
+sem reajustar o modelo. A referência fixa de explicação é
+`[2, 0, 1, 0, 0]`, na ordem das cinco características do Model Card.
+
+Cada contraste substitui um bloco do vetor original pela referência,
+mantendo os demais inalterados:
+
+| Bloco | Substituição hipotética |
+|---|---|
+| `evidence_count` | Contagem igual a 2 |
+| `severity_high` | Indicador igual a 0 |
+| `rule_category` | Bloco categórico one-hot igual a `[1, 0, 0]` |
+
+`delta = score_hipotetico - score_original`.
+
+Delta positivo indica menor atipicidade segundo o modelo;
+negativo indica maior atipicidade. Valores absolutos até `1e-12`
+são tratados como sem mudança detectável nesta comparação.
+A decisão utiliza `predict`, não a pontuação arredondada.
+
+Os contrastes são independentes no procedimento de substituição,
+não cumulativos e não necessariamente independentes estatisticamente.
+O método não é SHAP, LIME, explicação causal ou decomposição aditiva.
+Os deltas não deverão ser somados, convertidos em percentuais de
+importância ou usados para alterar a evidência original.
+
+### 7.2. Suporte sintético e indisponibilidade
+
+Suporte exato significa coincidência do vetor com pelo menos um
+dos 500 vetores reconstruídos do gerador sintético original.
+Não é probabilidade, confiança calibrada ou validação de
+plausibilidade operacional. Ausência de suporte exige cautela,
+mas não invalida automaticamente um contraste matematicamente válido.
+
+Entradas inválidas devem resultar em indisponibilidade explícita,
+com motivo, scores nulos e sem contrastes fictícios. Falhas de cálculo
+não devem ser apresentadas como explicações bem-sucedidas.
+A triagem e a classificação originais devem ser preservadas.
+
+A proximidade do limiar e a mudança de classificação hipotética
+não representam uma estimativa calibrada de incerteza.
+
+Referências: [Protocolo XAI](XAI_PROTOCOL.md),
+[Model Card](MODEL_CARD.md) e [Resultados de XAI](XAI_EVALUATION_RESULTS.md).
 
 ## 8. Governança de dados
 
@@ -220,6 +291,16 @@ Deverão ser considerados:
 - Descarte seguro.
 - Proteção contra divulgação indevida.
 
+A saída específica do explicador não deverá incluir entidades,
+IPs, usuários, eventos brutos ou conteúdo de logs. Identificadores
+estáveis de alertas podem permitir associação com registros originais;
+não constituem anonimização. A proteção deverá abranger essa associação,
+os logs, a interface e os relatórios existentes.
+
+Verificações estruturais de campos proibidos são controles limitados;
+não substituem a avaliação integral dos fluxos de dados, das bases legais,
+da retenção, do acesso e dos riscos de reidentificação.
+
 ### 8.5 Demonstração pública
 
 A demonstração pública deverá permanecer restrita
@@ -227,6 +308,13 @@ a dados sintéticos e funcionalidades controladas.
 
 Dados pessoais, credenciais e registros confidenciais
 não deverão ser publicados no repositório.
+
+Na interface pública, a entrada por upload deverá permanecer desativada.
+O painel XAI é apresentado sob demanda e utiliza a demonstração sintética.
+Não deverão ser adicionados conectores externos ou exportações contendo
+informações sensíveis sem avaliação prévia de segurança e privacidade.
+A explicação permanece separada dos relatórios e da trilha existentes
+nesta etapa; não há novo exportador XAI no painel.
 
 ## 9. Proteção de dados e privacidade
 
@@ -265,6 +353,24 @@ A supervisão humana é um requisito de governança.
 O módulo atual não implementa um mecanismo técnico
 obrigatório de aprovação humana.
 
+### 10.1. Revisão de resultados XAI
+
+Antes de considerar uma explicação, o analista deverá conferir
+sua associação ao alerta, a referência, o suporte, a classificação
+original e o significado de cada contraste. Ausência de suporte,
+explicação indisponível, divergência de valores ou gráfico incompleto
+deverá motivar revisão, sem preenchimento de resultados por suposição.
+
+Nenhum alerta deverá ser descartado, escalado, reclassificado ou
+tratado automaticamente apenas por score, suporte ou delta de XAI.
+Uma alteração hipotética não modifica a severidade, as evidências
+ou a decisão original. O registro da análise deverá distinguir
+observações, hipóteses, evidências e justificativa humana, minimizando
+identificadores e protegendo registros conforme o contexto.
+
+O painel não implementa uma etapa obrigatória de aprovação humana;
+a supervisão permanece um requisito de processo e governança.
+
 ## 11. Transparência e comunicação
 
 Resultados, documentação e comunicações públicas
@@ -283,6 +389,18 @@ como comprovação de desempenho operacional.
 A documentação deverá informar quando uma avaliação
 não tiver sido realizada.
 
+### 11.1. Comunicação de XAI na interface e em publicações
+
+A interface e a documentação deverão apresentar o caráter experimental,
+a natureza não causal e não aditiva dos contrastes, o suporte sintético
+e as limitações junto aos resultados. A escala e o arredondamento do
+gráfico deverão permitir interpretação coerente com a tabela.
+
+Não deverão ser usados termos como precisão de detecção de 100%,
+risco zero, explicabilidade causal comprovada ou validação operacional
+com base nos indicadores de cobertura e consistência de XAI.
+A publicação deverá explicitar o denominador e o escopo de cada métrica.
+
 ## 12. Avaliação científica
 
 A avaliação científica deverá observar:
@@ -296,18 +414,88 @@ A avaliação científica deverá observar:
 - Comunicação das limitações.
 - Reconhecimento de resultados desfavoráveis.
 
-A baseline científica v1.0.0 avalia exclusivamente
-o motor de regras do CyberShield AI.
+### 12.1. Separação das avaliações
 
-Os indicadores de 50% observados nessa avaliação
-não representam o desempenho do Isolation Forest.
+A baseline histórica v1.0.0 do motor de regras avalia cenários
+sintéticos de detecção. Seus indicadores de 50% não representam
+o desempenho do Isolation Forest.
 
-Uma avaliação independente do componente de IA
-permanece necessária.
+A baseline específica v1.0.0 do Isolation Forest, concluída em
+14/12/2026, avaliou 200 casos principais rotulados por contexto e
+40 desafios sem rótulo conclusivo. Nos casos principais, foram
+observados accuracy de 50%, precision de 50%, recall de 76%,
+F1 de 60,3175%, FPR de 76%, FNR de 24% e ROC-AUC de 0,5184.
 
-Referência:
+Os conflitos de rótulos contextuais em vetores idênticos alcançaram
+184/200 casos (92%); o máximo retrospectivo de acertos para um
+classificador determinístico restrito às cinco características foi
+108/200 (54%), neste conjunto. Os desafios não integram as métricas
+rotuladas. Esses achados não estimam desempenho operacional.
 
-[Scientific Evaluation](EVALUATION.md)
+### 12.2. Evidências da avaliação experimental de XAI
+
+A avaliação diagnóstica de XAI v1.0.0 reutilizou os 240 casos
+congelados, sem reajuste de modelo, regras ou referência.
+
+| Indicador | Resultado observado |
+|---|---:|
+| Explicações disponíveis | 240/240 (100%) |
+| Contrastes válidos | 720/720 (100%) |
+| Scores históricos correspondentes (tolerância absoluta 1e-12) | 240/240 |
+| Classificações históricas correspondentes | 240/240 |
+| Vetores observados com suporte exato | 212/240 (88,33%) |
+| Contrastes com suporte exato | 678/720 (94,17%) |
+| Contrastes sem suporte exato | 42/720 (5,83%) |
+| Mudanças hipotéticas de classificação | 324/720 (45%) |
+| Deltas sem mudança detectável | 150/720 (20,83%) |
+| Falhas registradas nas verificações | 0 |
+
+Os 42 contrastes sem suporte pertencem à CSAI-002. A cobertura de
+explicações e a fidelidade ao score histórico não demonstram eficácia
+na detecção de ataques, utilidade para analistas, robustez operacional
+ou redução de falsos positivos. Os resultados anteriores de desempenho
+do Isolation Forest permanecem inalterados.
+
+### 12.3. Integridade e reprodutibilidade
+
+Os resultados históricos devem ser preservados em arquivos versionados,
+com identificação do código, dados, parâmetros, dependências, ambiente
+e hashes SHA-256. O hash permite verificar integridade em relação à
+referência registrada; não é assinatura digital ou auditoria externa.
+
+A documentação de XAI registra duas execuções do workflow dedicado,
+com relatórios repetidos byte a byte dentro de cada execução e resultados
+científicos iguais entre os dois ambientes observados, apesar da diferença
+no metadado de plataforma. Isso não comprova equivalência universal.
+
+Novos experimentos devem usar caminhos de saída inéditos, sem sobrescrever
+as baselines. Alterações de critérios, referência ou modelo deverão ser
+versionadas e avaliadas em conjunto independente, separado do ajuste e
+definido previamente. Resultados negativos deverão ser preservados.
+
+### 12.4. Alcance da validação demonstrativa
+
+O PR #40 integrou o painel XAI ao Streamlit. As capturas da demonstração
+pública de 15/12/2026 sustentam correspondência numérica de quatro scores
+e 12 contrastes com a baseline, na precisão exibida. O Model Card registra
+que a escala do gráfico CSAI-002 ainda requer nova evidência visual
+específica; downloads, restrição de upload e ocultação do painel foram
+confirmados por relato geral da usuária, sem teste independente adicional.
+
+A validação demonstrativa não substitui testes ampliados de interface,
+acessibilidade, segurança, carga, privacidade ou compreensão por analistas.
+Uma avaliação independente e representativa do componente de IA
+permanece necessária antes de qualquer ampliação de finalidade.
+
+Referências:
+
+- [Scientific Evaluation](EVALUATION.md)
+- [Protocolo de avaliação da IA](ANOMALY_EVALUATION_PROTOCOL.md)
+- [Resultados experimentais da IA](ANOMALY_EVALUATION_RESULTS.md)
+- [Baseline histórica da IA](../reports/anomaly_evaluation_v1.0.0.json)
+- [Protocolo XAI](XAI_PROTOCOL.md)
+- [Resultados experimentais de XAI](XAI_EVALUATION_RESULTS.md)
+- [Baseline histórica XAI](../reports/xai_evaluation_v1.0.0.json)
 
 ## 13. Gestão de riscos de inteligência artificial
 
@@ -322,6 +510,11 @@ A gestão de riscos deverá considerar:
 - Dependência da qualidade da telemetria.
 - Uso fora da finalidade experimental.
 - Vulnerabilidades na cadeia de suprimentos.
+- Inferências causais indevidas e confiança excessiva no suporte sintético.
+- Colisões de representação e uso de contrastes em decisões operacionais.
+- Exposição indireta de dados, interpretação gráfica incorreta e
+  comunicação inadequada de explicações indisponíveis.
+- Ajuste retrospectivo, perda ou sobrescrita de baselines.
 
 Os riscos deverão ser avaliados e tratados
 proporcionalmente à sua criticidade.
@@ -332,6 +525,17 @@ Referência:
 
 Os riscos residuais ainda deverão ser avaliados
 com base em evidências da eficácia dos controles.
+
+A matriz v1.1.0 registra 29 riscos inerentes e 29 controles,
+incluindo R-21 a R-29 e C-21 a C-29 associados à XAI e à avaliação.
+Os níveis são estimativas qualitativas, não frequências de incidentes.
+Riscos críticos requerem evitar ou suspender a atividade afetada
+até avaliação adequada; a demonstração não autoriza uso operacional.
+
+A política corresponde ao controle C-18 como requisito documental;
+a integração desta revisão não comprova eficácia do controle nem
+aceitação de riscos residuais. Os riscos residuais permanecem pendentes
+até avaliação fundamentada e decisão registrada pela manutenção.
 
 ## 14. Segurança e DevSecOps
 
@@ -350,6 +554,13 @@ O projeto adota controles complementares:
 | Model Card | Documentado |
 | Matriz de riscos | Documentada |
 | Supervisão humana | Requisito de governança |
+| Avaliação experimental do Isolation Forest | Implementada e documentada |
+| Protocolo, explicador, avaliador e testes XAI | Implementados ou documentados conforme sua natureza |
+| Workflow e baseline XAI | Implementado e documentada |
+| Painel XAI sob demanda | Implementado (PR #40) |
+| Verificação de não regressão experimental | Implementada no avaliador |
+| Minimização estrutural da saída XAI | Implementada no escopo do explicador e avaliador |
+| Validação ampliada da interface e utilidade para analistas | Parcial na interface; utilidade não avaliada |
 | Avaliação independente da IA | Pendente |
 | Monitoramento de model drift | Planejado |
 
@@ -382,6 +593,17 @@ Vulnerabilidades deverão ser comunicadas conforme:
 
 [Security Policy](../SECURITY.md)
 
+Comportamentos que exigem revisão incluem divergência entre score e
+classificação, associação incorreta ao alerta, explicação fabricada,
+exposição de informações, interpretação gráfica enganosa e alteração
+indevida de baseline. A ausência de suporte sintético, por si só,
+não constitui vulnerabilidade nem incidente confirmado.
+
+Quando houver dúvida sobre a integridade da explicação, deverá ser
+priorizada a preservação do alerta original e a restrição da função
+afetada, conforme o impacto. Evidências sensíveis deverão permanecer
+em canais autorizados.
+
 ## 16. Responsabilidades
 
 ### Manutenção do projeto
@@ -392,6 +614,8 @@ Vulnerabilidades deverão ser comunicadas conforme:
 - Manter a documentação atualizada.
 - Registrar decisões e limitações.
 - Promover desenvolvimento responsável.
+- Manter coerência entre a política, o Model Card, a matriz de riscos
+  e os protocolos; registrar pendências e decisões de aceitação.
 
 ### Colaboradores
 
@@ -400,6 +624,7 @@ Vulnerabilidades deverão ser comunicadas conforme:
 - Comunicar problemas e riscos identificados.
 - Não publicar dados confidenciais.
 - Evitar alegações de desempenho sem evidências.
+- Preservar baselines e documentar mudanças de método, referência ou saída.
 
 ### Usuários
 
@@ -408,6 +633,8 @@ Vulnerabilidades deverão ser comunicadas conforme:
 - Interpretar resultados com cautela.
 - Manter supervisão humana.
 - Comunicar comportamentos inesperados.
+- Não utilizar deltas ou suporte sintético como justificativa exclusiva
+  de decisões operacionais.
 
 As responsabilidades são proporcionais à estrutura
 atual de um projeto open source.
@@ -433,6 +660,16 @@ Mudanças de finalidade, uso de dados reais
 para treinamento ou introdução de novos modelos
 exigirão avaliação específica antes da adoção.
 
+Mudanças na XAI deverão incluir avaliação de domínio das features,
+referência, suporte, estados indisponíveis, não mutação do alerta,
+privacidade, arredondamento, apresentação gráfica e compatibilidade
+do esquema de saída. A documentação deverá identificar a versão do
+método e os efeitos sobre a comparabilidade histórica.
+
+Os checks de integração contínua devem ser revisados antes e após
+a integração, sem confundir aprovação técnica com aprovação de riscos
+ou validação científica independente.
+
 ## 18. Critérios para evolução do modelo
 
 Antes de considerar uma ampliação da finalidade,
@@ -451,6 +688,13 @@ deverão ser avaliados:
 Enquanto essas condições não forem adequadamente
 avaliadas, o modelo deverá permanecer experimental.
 
+A cobertura experimental de XAI não substitui os critérios acima.
+A avaliação futura deverá considerar estabilidade, compreensão por
+analistas, qualidade contextual das features, ausência de extrapolação
+indevida, efeitos de mudanças de dependências e novos conjuntos de teste
+independentes. A finalidade experimental não será ampliada apenas
+pela implementação de uma camada de explicabilidade.
+
 ## 19. Monitoramento e melhoria contínua
 
 Indicadores e evidências recomendados:
@@ -464,6 +708,14 @@ Indicadores e evidências recomendados:
 | Riscos identificados | Matriz de riscos |
 | Alterações do modelo | Model Card |
 | Problemas relatados | Issues e registros autorizados |
+| Resultados contextuais do Isolation Forest | Baseline específica da IA |
+| Cobertura, fidelidade e contrastes válidos XAI | Relatório XAI versionado |
+| Suporte exato por regra e por bloco | Relatório XAI versionado |
+| Explicações indisponíveis e falhas | Testes e registros autorizados |
+| Coerência da interface, escalas e avisos | Evidências de validação funcional; ampliação pendente |
+| Integridade e repetibilidade | Hashes, manifestos e workflows dedicados |
+| Riscos residuais e decisões de tratamento | Matriz de riscos; avaliação pendente |
+| Compreensão e utilidade por analistas | Avaliação futura |
 | Desempenho independente da IA | Avaliação futura |
 | Mudanças de distribuição | Monitoramento futuro |
 
@@ -475,7 +727,8 @@ como controles já implementados.
 Esta política deverá ser revisada:
 
 - Antes de releases relevantes.
-- Quando houver alteração do modelo.
+- Quando houver alteração do modelo, do método XAI ou de sua referência.
+- Após novas avaliações científicas ou identificação de limitações de interface.
 - Quando novas fontes de dados forem introduzidas.
 - Quando surgirem novos riscos.
 - Após incidentes relevantes.
@@ -492,6 +745,11 @@ e as principais alterações realizadas.
 - [Model Card](MODEL_CARD.md)
 - [Risk Management Matrix](RISK_MATRIX.md)
 - [Scientific Evaluation](EVALUATION.md)
+- [Protocolo de avaliação da IA](ANOMALY_EVALUATION_PROTOCOL.md)
+- [Resultados experimentais da IA](ANOMALY_EVALUATION_RESULTS.md)
+- [Protocolo XAI](XAI_PROTOCOL.md)
+- [Resultados experimentais de XAI](XAI_EVALUATION_RESULTS.md)
+- [Baseline XAI](../reports/xai_evaluation_v1.0.0.json)
 - [Roadmap](ROADMAP.md)
 - [Master Plan](../MASTER_PLAN.md)
 - [Security Policy](../SECURITY.md)
@@ -514,6 +772,21 @@ essencial do desenvolvimento responsável.
 
 O CyberShield AI permanece um projeto defensivo,
 experimental, educacional e colaborativo.
+
+A explicabilidade amplia a transparência sobre a sensibilidade do
+modelo, sem demonstrar causalidade ou eficácia operacional. Os resultados
+científicos e as limitações observadas devem orientar a evolução, sem
+substituir supervisão humana ou avaliação independente.
+
+### Histórico da política
+
+| Versão | Data | Alteração |
+|---|---|---|
+| 1.0.0 | 10/12/2026 | Política inicial de IA responsável para v3.4.0 |
+| 1.1.0 | 15/12/2026 | Governança XAI, evidências experimentais, privacidade, supervisão, integridade e alinhamento ao Model Card v1.2.0 e à matriz de riscos v1.1.0 |
+
+Esta revisão documental não modifica o código, o modelo, os parâmetros,
+as baselines, a licença MIT ou a versão oficial do software.
 
 ---
 
