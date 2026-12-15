@@ -1,0 +1,3003 @@
+{
+  "schema_version": "1.0",
+  "dataset": "CyberShield AI - Detection Rule Improvement Development",
+  "dataset_version": "1.0.0",
+  "protocol_version": "1.0.0",
+  "partition": "development",
+  "synthetic": true,
+  "purpose": "Educational defensive development only; not reserved testing or operational validation",
+  "evaluation_unit": "scenario_target_rule",
+  "parameters": {
+    "window_minutes": 10,
+    "fail_threshold": 5,
+    "spray_accounts": 4
+  },
+  "label_policy": "Scenario truth defined by synthetic narrative before running the engine. Only events and parameters may reach the detector. Quality conditions are separate annotations, not attack labels or inputs.",
+  "scenario_count": 80,
+  "scenarios": [
+    {
+      "id": "RD-001",
+      "rule_id": "CSAI-001",
+      "family": "bf_replayed_records",
+      "expected_positive": true,
+      "description": "Simulated malicious repeated authentication; one exact collector replay.",
+      "label_rationale": "Simulated malicious repeated authentication; one exact collector replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-02T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-02T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-02T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-02-02T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-02-02T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-4"
+        },
+        {
+          "timestamp": "2026-02-02T00:03:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-5"
+        },
+        {
+          "timestamp": "2026-02-02T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.1",
+          "username": "account-1",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-002",
+      "rule_id": "CSAI-001",
+      "family": "bf_replayed_records",
+      "expected_positive": true,
+      "description": "Simulated malicious authentication with replay and separate genuine records.",
+      "label_rationale": "Simulated malicious authentication with replay and separate genuine records.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-03T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.2",
+          "username": "account-2",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-03T00:00:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.2",
+          "username": "account-2",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-03T00:01:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.2",
+          "username": "account-2",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-02-03T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.2",
+          "username": "account-2",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-02-03T00:02:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.2",
+          "username": "account-2",
+          "source": "synthetic-collector",
+          "event_id": "event-4"
+        },
+        {
+          "timestamp": "2026-02-03T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.2",
+          "username": "account-2",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-003",
+      "rule_id": "CSAI-001",
+      "family": "bf_replayed_records",
+      "expected_positive": false,
+      "description": "Legitimate credential retry; collector replays one record.",
+      "label_rationale": "Legitimate credential retry; collector replays one record.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-04T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.3",
+          "username": "account-3",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-04T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.3",
+          "username": "account-3",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-04T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.3",
+          "username": "account-3",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-02-04T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.3",
+          "username": "account-3",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-02-04T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.3",
+          "username": "account-3",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-004",
+      "rule_id": "CSAI-001",
+      "family": "bf_replayed_records",
+      "expected_positive": false,
+      "description": "Legitimate short retry burst with a replay.",
+      "label_rationale": "Legitimate short retry burst with a replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-05T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.4",
+          "username": "account-4",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-05T00:00:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.4",
+          "username": "account-4",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-05T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.4",
+          "username": "account-4",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-005",
+      "rule_id": "CSAI-001",
+      "family": "bf_identity_quality",
+      "expected_positive": true,
+      "description": "Simulated malicious repeated authentication with missing account metadata on one event.",
+      "label_rationale": "Simulated malicious repeated authentication with missing account metadata on one event.",
+      "quality_conditions": [
+        "missing_username"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-06T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.5",
+          "username": "account-5"
+        },
+        {
+          "timestamp": "2026-02-06T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.5",
+          "username": "account-5"
+        },
+        {
+          "timestamp": "2026-02-06T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.5",
+          "username": "account-5"
+        },
+        {
+          "timestamp": "2026-02-06T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.5",
+          "username": "account-5"
+        },
+        {
+          "timestamp": "2026-02-06T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.5",
+          "username": "account-5"
+        },
+        {
+          "timestamp": "2026-02-06T00:04:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.5"
+        }
+      ]
+    },
+    {
+      "id": "RD-006",
+      "rule_id": "CSAI-001",
+      "family": "bf_identity_quality",
+      "expected_positive": true,
+      "description": "Simulated malicious activity; one collector record has no source address.",
+      "label_rationale": "Simulated malicious activity; one collector record has no source address.",
+      "quality_conditions": [
+        "missing_src_ip"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-07T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.6",
+          "username": "account-6"
+        },
+        {
+          "timestamp": "2026-02-07T00:00:25Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.6",
+          "username": "account-6"
+        },
+        {
+          "timestamp": "2026-02-07T00:00:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.6",
+          "username": "account-6"
+        },
+        {
+          "timestamp": "2026-02-07T00:01:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.6",
+          "username": "account-6"
+        },
+        {
+          "timestamp": "2026-02-07T00:01:40Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.6",
+          "username": "account-6"
+        },
+        {
+          "timestamp": "2026-02-07T00:02:20Z",
+          "event_type": "login_failed",
+          "username": "account-6"
+        }
+      ]
+    },
+    {
+      "id": "RD-007",
+      "rule_id": "CSAI-001",
+      "family": "bf_identity_quality",
+      "expected_positive": false,
+      "description": "Legitimate repeated service retries with incomplete account metadata.",
+      "label_rationale": "Legitimate repeated service retries with incomplete account metadata.",
+      "quality_conditions": [
+        "missing_username"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-08T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.7",
+          "username": "account-7"
+        },
+        {
+          "timestamp": "2026-02-08T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.7",
+          "username": "account-7"
+        },
+        {
+          "timestamp": "2026-02-08T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.7",
+          "username": "account-7"
+        },
+        {
+          "timestamp": "2026-02-08T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.7",
+          "username": "account-7"
+        },
+        {
+          "timestamp": "2026-02-08T00:03:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.7"
+        }
+      ]
+    },
+    {
+      "id": "RD-008",
+      "rule_id": "CSAI-001",
+      "family": "bf_identity_quality",
+      "expected_positive": false,
+      "description": "Legitimate retry activity with missing source metadata.",
+      "label_rationale": "Legitimate retry activity with missing source metadata.",
+      "quality_conditions": [
+        "missing_src_ip"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-09T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.8",
+          "username": "account-8"
+        },
+        {
+          "timestamp": "2026-02-09T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.8",
+          "username": "account-8"
+        },
+        {
+          "timestamp": "2026-02-09T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.8",
+          "username": "account-8"
+        },
+        {
+          "timestamp": "2026-02-09T00:03:00Z",
+          "event_type": "login_failed",
+          "username": "account-8"
+        }
+      ]
+    },
+    {
+      "id": "RD-009",
+      "rule_id": "CSAI-001",
+      "family": "bf_mixed_origins",
+      "expected_positive": true,
+      "description": "Simulated malicious repeated authentication at one origin plus unrelated legitimate retries.",
+      "label_rationale": "Simulated malicious repeated authentication at one origin plus unrelated legitimate retries.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-10T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.9",
+          "username": "account-9"
+        },
+        {
+          "timestamp": "2026-02-10T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.9",
+          "username": "account-9"
+        },
+        {
+          "timestamp": "2026-02-10T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.9",
+          "username": "account-9"
+        },
+        {
+          "timestamp": "2026-02-10T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.9",
+          "username": "account-9"
+        },
+        {
+          "timestamp": "2026-02-10T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.9",
+          "username": "account-9"
+        },
+        {
+          "timestamp": "2026-02-10T00:03:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.9",
+          "username": "account-9"
+        },
+        {
+          "timestamp": "2026-02-10T00:00:15Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.9",
+          "username": "account-9-other"
+        },
+        {
+          "timestamp": "2026-02-10T00:01:00Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.9",
+          "username": "account-9-other"
+        }
+      ]
+    },
+    {
+      "id": "RD-010",
+      "rule_id": "CSAI-001",
+      "family": "bf_mixed_origins",
+      "expected_positive": true,
+      "description": "Simulated malicious repeated authentication; independent successful login elsewhere.",
+      "label_rationale": "Simulated malicious repeated authentication; independent successful login elsewhere.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-11T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.10",
+          "username": "account-10"
+        },
+        {
+          "timestamp": "2026-02-11T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.10",
+          "username": "account-10"
+        },
+        {
+          "timestamp": "2026-02-11T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.10",
+          "username": "account-10"
+        },
+        {
+          "timestamp": "2026-02-11T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.10",
+          "username": "account-10"
+        },
+        {
+          "timestamp": "2026-02-11T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.10",
+          "username": "account-10"
+        },
+        {
+          "timestamp": "2026-02-11T00:01:10Z",
+          "event_type": "login_success",
+          "src_ip": "198.51.100.10",
+          "username": "account-10"
+        }
+      ]
+    },
+    {
+      "id": "RD-011",
+      "rule_id": "CSAI-001",
+      "family": "bf_mixed_origins",
+      "expected_positive": false,
+      "description": "Legitimate retries distributed across two unrelated origins.",
+      "label_rationale": "Legitimate retries distributed across two unrelated origins.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-12T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.11",
+          "username": "account-11"
+        },
+        {
+          "timestamp": "2026-02-12T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.11",
+          "username": "account-11"
+        },
+        {
+          "timestamp": "2026-02-12T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.11",
+          "username": "account-11"
+        },
+        {
+          "timestamp": "2026-02-12T00:00:15Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.11",
+          "username": "account-11"
+        },
+        {
+          "timestamp": "2026-02-12T00:01:00Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.11",
+          "username": "account-11"
+        },
+        {
+          "timestamp": "2026-02-12T00:01:45Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.11",
+          "username": "account-11"
+        }
+      ]
+    },
+    {
+      "id": "RD-012",
+      "rule_id": "CSAI-001",
+      "family": "bf_mixed_origins",
+      "expected_positive": false,
+      "description": "Legitimate shared account retries at separate origins.",
+      "label_rationale": "Legitimate shared account retries at separate origins.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-13T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.12",
+          "username": "account-12"
+        },
+        {
+          "timestamp": "2026-02-13T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.12",
+          "username": "account-12"
+        },
+        {
+          "timestamp": "2026-02-13T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.12",
+          "username": "account-12"
+        },
+        {
+          "timestamp": "2026-02-13T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.12",
+          "username": "account-12"
+        },
+        {
+          "timestamp": "2026-02-13T00:00:10Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.12",
+          "username": "account-12"
+        },
+        {
+          "timestamp": "2026-02-13T00:00:55Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.12",
+          "username": "account-12"
+        }
+      ]
+    },
+    {
+      "id": "RD-013",
+      "rule_id": "CSAI-001",
+      "family": "bf_order_and_clock",
+      "expected_positive": true,
+      "description": "Simulated malicious repeated authentication delivered out of order.",
+      "label_rationale": "Simulated malicious repeated authentication delivered out of order.",
+      "quality_conditions": [
+        "out_of_order"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-14T00:05:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.13",
+          "username": "account-13"
+        },
+        {
+          "timestamp": "2026-02-14T00:04:40Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.13",
+          "username": "account-13"
+        },
+        {
+          "timestamp": "2026-02-14T00:03:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.13",
+          "username": "account-13"
+        },
+        {
+          "timestamp": "2026-02-14T00:02:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.13",
+          "username": "account-13"
+        },
+        {
+          "timestamp": "2026-02-14T00:01:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.13",
+          "username": "account-13"
+        },
+        {
+          "timestamp": "2026-02-14T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.13",
+          "username": "account-13"
+        }
+      ]
+    },
+    {
+      "id": "RD-014",
+      "rule_id": "CSAI-001",
+      "family": "bf_order_and_clock",
+      "expected_positive": true,
+      "description": "Simulated malicious activity with one malformed timestamp among valid observations.",
+      "label_rationale": "Simulated malicious activity with one malformed timestamp among valid observations.",
+      "quality_conditions": [
+        "invalid_timestamp"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-15T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.14",
+          "username": "account-14"
+        },
+        {
+          "timestamp": "2026-02-15T00:00:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.14",
+          "username": "account-14"
+        },
+        {
+          "timestamp": "2026-02-15T00:01:40Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.14",
+          "username": "account-14"
+        },
+        {
+          "timestamp": "2026-02-15T00:02:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.14",
+          "username": "account-14"
+        },
+        {
+          "timestamp": "2026-02-15T00:03:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.14",
+          "username": "account-14"
+        },
+        {
+          "timestamp": "invalid-synthetic-time",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.14",
+          "username": "account-14"
+        }
+      ]
+    },
+    {
+      "id": "RD-015",
+      "rule_id": "CSAI-001",
+      "family": "bf_order_and_clock",
+      "expected_positive": false,
+      "description": "Legitimate retry records delivered out of order.",
+      "label_rationale": "Legitimate retry records delivered out of order.",
+      "quality_conditions": [
+        "out_of_order"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-16T00:04:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.15",
+          "username": "account-15"
+        },
+        {
+          "timestamp": "2026-02-16T00:02:40Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.15",
+          "username": "account-15"
+        },
+        {
+          "timestamp": "2026-02-16T00:01:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.15",
+          "username": "account-15"
+        },
+        {
+          "timestamp": "2026-02-16T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.15",
+          "username": "account-15"
+        }
+      ]
+    },
+    {
+      "id": "RD-016",
+      "rule_id": "CSAI-001",
+      "family": "bf_order_and_clock",
+      "expected_positive": false,
+      "description": "Legitimate retry activity with a malformed timestamp.",
+      "label_rationale": "Legitimate retry activity with a malformed timestamp.",
+      "quality_conditions": [
+        "invalid_timestamp"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-17T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.16",
+          "username": "account-16"
+        },
+        {
+          "timestamp": "2026-02-17T00:00:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.16",
+          "username": "account-16"
+        },
+        {
+          "timestamp": "2026-02-17T00:01:40Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.16",
+          "username": "account-16"
+        },
+        {
+          "timestamp": "invalid-synthetic-time",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.16",
+          "username": "account-16"
+        }
+      ]
+    },
+    {
+      "id": "RD-017",
+      "rule_id": "CSAI-001",
+      "family": "bf_success_context",
+      "expected_positive": true,
+      "description": "Simulated malicious authentication activity followed by a successful login; success alone does not establish intent.",
+      "label_rationale": "Simulated malicious authentication activity followed by a successful login; success alone does not establish intent.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-18T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        },
+        {
+          "timestamp": "2026-02-18T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        },
+        {
+          "timestamp": "2026-02-18T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        },
+        {
+          "timestamp": "2026-02-18T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        },
+        {
+          "timestamp": "2026-02-18T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        },
+        {
+          "timestamp": "2026-02-18T00:03:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        },
+        {
+          "timestamp": "2026-02-18T00:04:50Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.17",
+          "username": "account-17"
+        }
+      ]
+    },
+    {
+      "id": "RD-018",
+      "rule_id": "CSAI-001",
+      "family": "bf_success_context",
+      "expected_positive": true,
+      "description": "Simulated malicious activity mixed with successful authentication records.",
+      "label_rationale": "Simulated malicious activity mixed with successful authentication records.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-19T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.18",
+          "username": "account-18"
+        },
+        {
+          "timestamp": "2026-02-19T00:00:35Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.18",
+          "username": "account-18"
+        },
+        {
+          "timestamp": "2026-02-19T00:01:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.18",
+          "username": "account-18"
+        },
+        {
+          "timestamp": "2026-02-19T00:01:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.18",
+          "username": "account-18"
+        },
+        {
+          "timestamp": "2026-02-19T00:02:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.18",
+          "username": "account-18"
+        },
+        {
+          "timestamp": "2026-02-19T00:01:00Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.18",
+          "username": "account-18"
+        }
+      ]
+    },
+    {
+      "id": "RD-019",
+      "rule_id": "CSAI-001",
+      "family": "bf_success_context",
+      "expected_positive": false,
+      "description": "Legitimate repeated credential retries followed by a successful login; same observable pattern as a positive case.",
+      "label_rationale": "Legitimate repeated credential retries followed by a successful login; same observable pattern as a positive case.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-20T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        },
+        {
+          "timestamp": "2026-02-20T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        },
+        {
+          "timestamp": "2026-02-20T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        },
+        {
+          "timestamp": "2026-02-20T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        },
+        {
+          "timestamp": "2026-02-20T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        },
+        {
+          "timestamp": "2026-02-20T00:03:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        },
+        {
+          "timestamp": "2026-02-20T00:04:50Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.19",
+          "username": "account-19"
+        }
+      ]
+    },
+    {
+      "id": "RD-020",
+      "rule_id": "CSAI-001",
+      "family": "bf_success_context",
+      "expected_positive": false,
+      "description": "Legitimate repeated retries and an intervening successful authentication; intent is not observable.",
+      "label_rationale": "Legitimate repeated retries and an intervening successful authentication; intent is not observable.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-02-21T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.20",
+          "username": "account-20"
+        },
+        {
+          "timestamp": "2026-02-21T00:00:35Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.20",
+          "username": "account-20"
+        },
+        {
+          "timestamp": "2026-02-21T00:01:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.20",
+          "username": "account-20"
+        },
+        {
+          "timestamp": "2026-02-21T00:01:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.20",
+          "username": "account-20"
+        },
+        {
+          "timestamp": "2026-02-21T00:02:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.20",
+          "username": "account-20"
+        },
+        {
+          "timestamp": "2026-02-21T00:01:00Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.20",
+          "username": "account-20"
+        }
+      ]
+    },
+    {
+      "id": "RD-021",
+      "rule_id": "CSAI-002",
+      "family": "ps_empty_identity",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account authentication with one missing account value.",
+      "label_rationale": "Simulated malicious multi-account authentication with one missing account value.",
+      "quality_conditions": [
+        "missing_username"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-22T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.21",
+          "username": "account-21-0"
+        },
+        {
+          "timestamp": "2026-02-22T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.21",
+          "username": "account-21-1"
+        },
+        {
+          "timestamp": "2026-02-22T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.21",
+          "username": "account-21-2"
+        },
+        {
+          "timestamp": "2026-02-22T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.21",
+          "username": "account-21-3"
+        },
+        {
+          "timestamp": "2026-02-22T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.21",
+          "username": "account-21-4"
+        },
+        {
+          "timestamp": "2026-02-22T00:04:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.21"
+        }
+      ]
+    },
+    {
+      "id": "RD-022",
+      "rule_id": "CSAI-002",
+      "family": "ps_empty_identity",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account authentication with a blank identity field.",
+      "label_rationale": "Simulated malicious multi-account authentication with a blank identity field.",
+      "quality_conditions": [
+        "blank_username"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-23T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.22",
+          "username": "account-22-0"
+        },
+        {
+          "timestamp": "2026-02-23T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.22",
+          "username": "account-22-1"
+        },
+        {
+          "timestamp": "2026-02-23T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.22",
+          "username": "account-22-2"
+        },
+        {
+          "timestamp": "2026-02-23T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.22",
+          "username": "account-22-3"
+        },
+        {
+          "timestamp": "2026-02-23T00:03:20Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.22",
+          "username": " "
+        }
+      ]
+    },
+    {
+      "id": "RD-023",
+      "rule_id": "CSAI-002",
+      "family": "ps_empty_identity",
+      "expected_positive": false,
+      "description": "Legitimate shared-origin retries including an unidentified account.",
+      "label_rationale": "Legitimate shared-origin retries including an unidentified account.",
+      "quality_conditions": [
+        "missing_username"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-24T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.23",
+          "username": "account-23-0"
+        },
+        {
+          "timestamp": "2026-02-24T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.23",
+          "username": "account-23-1"
+        },
+        {
+          "timestamp": "2026-02-24T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.23",
+          "username": "account-23-2"
+        },
+        {
+          "timestamp": "2026-02-24T00:02:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.23"
+        }
+      ]
+    },
+    {
+      "id": "RD-024",
+      "rule_id": "CSAI-002",
+      "family": "ps_empty_identity",
+      "expected_positive": false,
+      "description": "Legitimate shared-origin retries with a whitespace-only account field.",
+      "label_rationale": "Legitimate shared-origin retries with a whitespace-only account field.",
+      "quality_conditions": [
+        "blank_username"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-25T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.24",
+          "username": "account-24-0"
+        },
+        {
+          "timestamp": "2026-02-25T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.24",
+          "username": "account-24-1"
+        },
+        {
+          "timestamp": "2026-02-25T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.24",
+          "username": "account-24-2"
+        },
+        {
+          "timestamp": "2026-02-25T00:02:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.24",
+          "username": " "
+        }
+      ]
+    },
+    {
+      "id": "RD-025",
+      "rule_id": "CSAI-002",
+      "family": "ps_collector_replay",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity with an exact replay.",
+      "label_rationale": "Simulated malicious multi-account activity with an exact replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-26T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.25",
+          "username": "account-25-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-26T00:00:55Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.25",
+          "username": "account-25-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-26T00:01:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.25",
+          "username": "account-25-2",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-02-26T00:02:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.25",
+          "username": "account-25-3",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-02-26T00:03:40Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.25",
+          "username": "account-25-4",
+          "source": "synthetic-collector",
+          "event_id": "event-4"
+        },
+        {
+          "timestamp": "2026-02-26T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.25",
+          "username": "account-25-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-026",
+      "rule_id": "CSAI-002",
+      "family": "ps_collector_replay",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity with a replay of a valid observation.",
+      "label_rationale": "Simulated malicious multi-account activity with a replay of a valid observation.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-27T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.26",
+          "username": "account-26-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-27T00:00:25Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.26",
+          "username": "account-26-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-27T00:00:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.26",
+          "username": "account-26-2",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-02-27T00:01:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.26",
+          "username": "account-26-3",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-02-27T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.26",
+          "username": "account-26-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-027",
+      "rule_id": "CSAI-002",
+      "family": "ps_collector_replay",
+      "expected_positive": false,
+      "description": "Legitimate multi-account retries with a duplicate collector record.",
+      "label_rationale": "Legitimate multi-account retries with a duplicate collector record.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-02-28T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.27",
+          "username": "account-27-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-02-28T00:00:55Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.27",
+          "username": "account-27-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-02-28T00:01:50Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.27",
+          "username": "account-27-2",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-02-28T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.27",
+          "username": "account-27-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-028",
+      "rule_id": "CSAI-002",
+      "family": "ps_collector_replay",
+      "expected_positive": false,
+      "description": "Legitimate two-account retries with an exact replay.",
+      "label_rationale": "Legitimate two-account retries with an exact replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-01T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.28",
+          "username": "account-28-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-01T00:00:25Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.28",
+          "username": "account-28-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-01T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.28",
+          "username": "account-28-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-029",
+      "rule_id": "CSAI-002",
+      "family": "ps_origin_partition",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity at one origin with other legitimate activity.",
+      "label_rationale": "Simulated malicious multi-account activity at one origin with other legitimate activity.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-02T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.29",
+          "username": "account-29-0"
+        },
+        {
+          "timestamp": "2026-03-02T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.29",
+          "username": "account-29-1"
+        },
+        {
+          "timestamp": "2026-03-02T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.29",
+          "username": "account-29-2"
+        },
+        {
+          "timestamp": "2026-03-02T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.29",
+          "username": "account-29-3"
+        },
+        {
+          "timestamp": "2026-03-02T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.29",
+          "username": "account-29-4"
+        },
+        {
+          "timestamp": "2026-03-02T00:00:10Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.29",
+          "username": "account-29"
+        },
+        {
+          "timestamp": "2026-03-02T00:00:55Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.29",
+          "username": "account-29"
+        }
+      ]
+    },
+    {
+      "id": "RD-030",
+      "rule_id": "CSAI-002",
+      "family": "ps_origin_partition",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity at one origin with unrelated successful authentication.",
+      "label_rationale": "Simulated malicious multi-account activity at one origin with unrelated successful authentication.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-03T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.30",
+          "username": "account-30-0"
+        },
+        {
+          "timestamp": "2026-03-03T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.30",
+          "username": "account-30-1"
+        },
+        {
+          "timestamp": "2026-03-03T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.30",
+          "username": "account-30-2"
+        },
+        {
+          "timestamp": "2026-03-03T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.30",
+          "username": "account-30-3"
+        },
+        {
+          "timestamp": "2026-03-03T00:00:12Z",
+          "event_type": "login_success",
+          "src_ip": "198.51.100.30",
+          "username": "account-30"
+        }
+      ]
+    },
+    {
+      "id": "RD-031",
+      "rule_id": "CSAI-002",
+      "family": "ps_origin_partition",
+      "expected_positive": false,
+      "description": "Legitimate independent account retries spread across origins.",
+      "label_rationale": "Legitimate independent account retries spread across origins.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-04T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.31",
+          "username": "account-31-0"
+        },
+        {
+          "timestamp": "2026-03-04T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.31",
+          "username": "account-31-1"
+        },
+        {
+          "timestamp": "2026-03-04T00:00:10Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.31",
+          "username": "account-31-b-0"
+        },
+        {
+          "timestamp": "2026-03-04T00:00:55Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.31",
+          "username": "account-31-b-1"
+        },
+        {
+          "timestamp": "2026-03-04T00:01:40Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.31",
+          "username": "account-31-b-2"
+        }
+      ]
+    },
+    {
+      "id": "RD-032",
+      "rule_id": "CSAI-002",
+      "family": "ps_origin_partition",
+      "expected_positive": false,
+      "description": "Legitimate account activity at two origins, neither with four observed accounts.",
+      "label_rationale": "Legitimate account activity at two origins, neither with four observed accounts.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-05T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.32",
+          "username": "account-32-0"
+        },
+        {
+          "timestamp": "2026-03-05T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.32",
+          "username": "account-32-1"
+        },
+        {
+          "timestamp": "2026-03-05T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.32",
+          "username": "account-32-2"
+        },
+        {
+          "timestamp": "2026-03-05T00:00:20Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.32",
+          "username": "account-32-b-0"
+        },
+        {
+          "timestamp": "2026-03-05T00:01:05Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.32",
+          "username": "account-32-b-1"
+        },
+        {
+          "timestamp": "2026-03-05T00:01:50Z",
+          "event_type": "login_failed",
+          "src_ip": "198.51.100.32",
+          "username": "account-32-b-2"
+        }
+      ]
+    },
+    {
+      "id": "RD-033",
+      "rule_id": "CSAI-002",
+      "family": "ps_shared_network_success",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity with a successful login among the observations.",
+      "label_rationale": "Simulated malicious multi-account activity with a successful login among the observations.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-06T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.33",
+          "username": "account-33-0"
+        },
+        {
+          "timestamp": "2026-03-06T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.33",
+          "username": "account-33-1"
+        },
+        {
+          "timestamp": "2026-03-06T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.33",
+          "username": "account-33-2"
+        },
+        {
+          "timestamp": "2026-03-06T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.33",
+          "username": "account-33-3"
+        },
+        {
+          "timestamp": "2026-03-06T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.33",
+          "username": "account-33-4"
+        },
+        {
+          "timestamp": "2026-03-06T00:04:00Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.33",
+          "username": "account-33-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-034",
+      "rule_id": "CSAI-002",
+      "family": "ps_shared_network_success",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity mixed with legitimate successful activity.",
+      "label_rationale": "Simulated malicious multi-account activity mixed with legitimate successful activity.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-07T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.34",
+          "username": "account-34-0"
+        },
+        {
+          "timestamp": "2026-03-07T00:00:35Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.34",
+          "username": "account-34-1"
+        },
+        {
+          "timestamp": "2026-03-07T00:01:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.34",
+          "username": "account-34-2"
+        },
+        {
+          "timestamp": "2026-03-07T00:01:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.34",
+          "username": "account-34-3"
+        },
+        {
+          "timestamp": "2026-03-07T00:00:50Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.34",
+          "username": "account-34-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-035",
+      "rule_id": "CSAI-002",
+      "family": "ps_shared_network_success",
+      "expected_positive": false,
+      "description": "Legitimate users behind a shared network address; observations structurally match a positive case.",
+      "label_rationale": "Legitimate users behind a shared network address; observations structurally match a positive case.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-08T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.35",
+          "username": "account-35-0"
+        },
+        {
+          "timestamp": "2026-03-08T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.35",
+          "username": "account-35-1"
+        },
+        {
+          "timestamp": "2026-03-08T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.35",
+          "username": "account-35-2"
+        },
+        {
+          "timestamp": "2026-03-08T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.35",
+          "username": "account-35-3"
+        },
+        {
+          "timestamp": "2026-03-08T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.35",
+          "username": "account-35-4"
+        },
+        {
+          "timestamp": "2026-03-08T00:04:00Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.35",
+          "username": "account-35-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-036",
+      "rule_id": "CSAI-002",
+      "family": "ps_shared_network_success",
+      "expected_positive": false,
+      "description": "Legitimate shared-network retries with successful activity; intent is not observable.",
+      "label_rationale": "Legitimate shared-network retries with successful activity; intent is not observable.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-03-09T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.36",
+          "username": "account-36-0"
+        },
+        {
+          "timestamp": "2026-03-09T00:00:35Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.36",
+          "username": "account-36-1"
+        },
+        {
+          "timestamp": "2026-03-09T00:01:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.36",
+          "username": "account-36-2"
+        },
+        {
+          "timestamp": "2026-03-09T00:01:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.36",
+          "username": "account-36-3"
+        },
+        {
+          "timestamp": "2026-03-09T00:00:50Z",
+          "event_type": "login_success",
+          "src_ip": "192.0.2.36",
+          "username": "account-36-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-037",
+      "rule_id": "CSAI-002",
+      "family": "ps_conflicting_collector_id",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity with two nonidentical records sharing a collector identifier.",
+      "label_rationale": "Simulated malicious multi-account activity with two nonidentical records sharing a collector identifier.",
+      "quality_conditions": [
+        "conflicting_event_id"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-10T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.37",
+          "username": "account-37-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-10T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.37",
+          "username": "account-37-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-10T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.37",
+          "username": "account-37-2",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-03-10T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.37",
+          "username": "account-37-3",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-03-10T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.37",
+          "username": "account-37-extra",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-038",
+      "rule_id": "CSAI-002",
+      "family": "ps_conflicting_collector_id",
+      "expected_positive": true,
+      "description": "Simulated malicious multi-account activity with reordered observations and a conflicting record.",
+      "label_rationale": "Simulated malicious multi-account activity with reordered observations and a conflicting record.",
+      "quality_conditions": [
+        "conflicting_event_id",
+        "out_of_order"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-11T00:03:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.38",
+          "username": "account-38-extra",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-11T00:02:15Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.38",
+          "username": "account-38-3",
+          "source": "synthetic-collector",
+          "event_id": "event-3"
+        },
+        {
+          "timestamp": "2026-03-11T00:01:30Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.38",
+          "username": "account-38-2",
+          "source": "synthetic-collector",
+          "event_id": "event-2"
+        },
+        {
+          "timestamp": "2026-03-11T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.38",
+          "username": "account-38-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-11T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.38",
+          "username": "account-38-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-039",
+      "rule_id": "CSAI-002",
+      "family": "ps_conflicting_collector_id",
+      "expected_positive": false,
+      "description": "Legitimate account retries with a conflicting collector identifier.",
+      "label_rationale": "Legitimate account retries with a conflicting collector identifier.",
+      "quality_conditions": [
+        "conflicting_event_id"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-12T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.39",
+          "username": "account-39-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-12T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.39",
+          "username": "account-39-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-12T00:03:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.39",
+          "username": "account-39-extra",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-040",
+      "rule_id": "CSAI-002",
+      "family": "ps_conflicting_collector_id",
+      "expected_positive": false,
+      "description": "Legitimate account retries with conflicting collector records delivered out of order.",
+      "label_rationale": "Legitimate account retries with conflicting collector records delivered out of order.",
+      "quality_conditions": [
+        "conflicting_event_id",
+        "out_of_order"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-13T00:03:10Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.40",
+          "username": "account-40-extra",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-13T00:00:45Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.40",
+          "username": "account-40-1",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-13T00:00:00Z",
+          "event_type": "login_failed",
+          "src_ip": "192.0.2.40",
+          "username": "account-40-0",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-041",
+      "rule_id": "CSAI-003",
+      "family": "ot_missing_authorization_context",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with missing authorization plus a separate authorized maintenance record.",
+      "label_rationale": "Simulated unauthorized change with missing authorization plus a separate authorized maintenance record.",
+      "quality_conditions": [
+        "missing_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-14T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-41",
+          "value": "synthetic-change"
+        },
+        {
+          "timestamp": "2026-03-14T00:00:40Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-41-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-042",
+      "rule_id": "CSAI-003",
+      "family": "ot_missing_authorization_context",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with blank authorization and an unrelated maintenance record.",
+      "label_rationale": "Simulated unauthorized change with blank authorization and an unrelated maintenance record.",
+      "quality_conditions": [
+        "blank_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-15T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-42",
+          "value": "synthetic-change",
+          "authorized": ""
+        },
+        {
+          "timestamp": "2026-03-15T00:01:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-42-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-043",
+      "rule_id": "CSAI-003",
+      "family": "ot_missing_authorization_context",
+      "expected_positive": false,
+      "description": "Authorized maintenance with missing authorization metadata and unrelated maintenance; same observable pattern.",
+      "label_rationale": "Authorized maintenance with missing authorization metadata and unrelated maintenance; same observable pattern.",
+      "quality_conditions": [
+        "missing_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-16T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-43",
+          "value": "synthetic-change"
+        },
+        {
+          "timestamp": "2026-03-16T00:00:40Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-43-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-044",
+      "rule_id": "CSAI-003",
+      "family": "ot_missing_authorization_context",
+      "expected_positive": false,
+      "description": "Authorized maintenance with blank authorization and unrelated maintenance; same observable pattern.",
+      "label_rationale": "Authorized maintenance with blank authorization and unrelated maintenance; same observable pattern.",
+      "quality_conditions": [
+        "blank_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-17T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-44",
+          "value": "synthetic-change",
+          "authorized": ""
+        },
+        {
+          "timestamp": "2026-03-17T00:01:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-44-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-045",
+      "rule_id": "CSAI-003",
+      "family": "ot_invalid_authorization",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with malformed authorization and a separate valid maintenance record.",
+      "label_rationale": "Simulated unauthorized change with malformed authorization and a separate valid maintenance record.",
+      "quality_conditions": [
+        "invalid_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-18T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-45",
+          "value": "synthetic-change",
+          "authorized": "unverified"
+        },
+        {
+          "timestamp": "2026-03-18T00:00:20Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-45-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-046",
+      "rule_id": "CSAI-003",
+      "family": "ot_invalid_authorization",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with explicit null authorization and unrelated maintenance.",
+      "label_rationale": "Simulated unauthorized change with explicit null authorization and unrelated maintenance.",
+      "quality_conditions": [
+        "null_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-19T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-46",
+          "value": "synthetic-change",
+          "authorized": null
+        },
+        {
+          "timestamp": "2026-03-19T00:00:30Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-46-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-047",
+      "rule_id": "CSAI-003",
+      "family": "ot_invalid_authorization",
+      "expected_positive": false,
+      "description": "Authorized maintenance with malformed authorization and another authorized change.",
+      "label_rationale": "Authorized maintenance with malformed authorization and another authorized change.",
+      "quality_conditions": [
+        "invalid_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-20T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-47",
+          "value": "synthetic-change",
+          "authorized": "unverified"
+        },
+        {
+          "timestamp": "2026-03-20T00:00:20Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-47-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-048",
+      "rule_id": "CSAI-003",
+      "family": "ot_invalid_authorization",
+      "expected_positive": false,
+      "description": "Authorized maintenance with null authorization and another authorized change.",
+      "label_rationale": "Authorized maintenance with null authorization and another authorized change.",
+      "quality_conditions": [
+        "null_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-21T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-48",
+          "value": "synthetic-change",
+          "authorized": null
+        },
+        {
+          "timestamp": "2026-03-21T00:00:30Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-48-b",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-049",
+      "rule_id": "CSAI-003",
+      "family": "ot_conflicting_authorization",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change reported with contradictory authorization records for the same collector event.",
+      "label_rationale": "Simulated unauthorized change reported with contradictory authorization records for the same collector event.",
+      "quality_conditions": [
+        "conflicting_event_id",
+        "conflicting_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-22T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-49",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        },
+        {
+          "timestamp": "2026-03-22T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-49",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-050",
+      "rule_id": "CSAI-003",
+      "family": "ot_conflicting_authorization",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with contradictory records in reverse order.",
+      "label_rationale": "Simulated unauthorized change with contradictory records in reverse order.",
+      "quality_conditions": [
+        "conflicting_event_id",
+        "conflicting_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-23T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-50",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        },
+        {
+          "timestamp": "2026-03-23T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-50",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-051",
+      "rule_id": "CSAI-003",
+      "family": "ot_conflicting_authorization",
+      "expected_positive": false,
+      "description": "Authorized maintenance with contradictory collector reports; no reliable distinction from positive pair.",
+      "label_rationale": "Authorized maintenance with contradictory collector reports; no reliable distinction from positive pair.",
+      "quality_conditions": [
+        "conflicting_event_id",
+        "conflicting_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-24T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-51",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        },
+        {
+          "timestamp": "2026-03-24T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-51",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-052",
+      "rule_id": "CSAI-003",
+      "family": "ot_conflicting_authorization",
+      "expected_positive": false,
+      "description": "Authorized maintenance with contradictory collector reports in reverse order.",
+      "label_rationale": "Authorized maintenance with contradictory collector reports in reverse order.",
+      "quality_conditions": [
+        "conflicting_event_id",
+        "conflicting_authorized"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-25T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-52",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        },
+        {
+          "timestamp": "2026-03-25T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-52",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "change-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-053",
+      "rule_id": "CSAI-003",
+      "family": "ot_replayed_maintenance",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change reported twice by the collector, alongside authorized maintenance.",
+      "label_rationale": "Simulated unauthorized change reported twice by the collector, alongside authorized maintenance.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-26T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-53",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-26T00:00:50Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-53-b",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-26T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-53",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-054",
+      "rule_id": "CSAI-003",
+      "family": "ot_replayed_maintenance",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with repeated collector observation and another change.",
+      "label_rationale": "Simulated unauthorized change with repeated collector observation and another change.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-27T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-54",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-27T00:00:20Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-54-b",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-27T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-54",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-055",
+      "rule_id": "CSAI-003",
+      "family": "ot_replayed_maintenance",
+      "expected_positive": false,
+      "description": "Authorized changes with an exact collector replay.",
+      "label_rationale": "Authorized changes with an exact collector replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-28T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-55",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-28T00:00:50Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-55-b",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-28T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-55",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-056",
+      "rule_id": "CSAI-003",
+      "family": "ot_replayed_maintenance",
+      "expected_positive": false,
+      "description": "Authorized maintenance incorrectly labeled once, with a collector replay.",
+      "label_rationale": "Authorized maintenance incorrectly labeled once, with a collector replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-29T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-56",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-03-29T00:00:50Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-56-b",
+          "value": "synthetic-change",
+          "authorized": "true",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-03-29T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-56",
+          "value": "synthetic-change",
+          "authorized": "false",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-057",
+      "rule_id": "CSAI-003",
+      "family": "ot_asset_quality",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with missing asset metadata.",
+      "label_rationale": "Simulated unauthorized change with missing asset metadata.",
+      "quality_conditions": [
+        "missing_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-30T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "authorized": "false",
+          "value": "synthetic-change"
+        },
+        {
+          "timestamp": "2026-03-30T00:00:15Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-57",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-058",
+      "rule_id": "CSAI-003",
+      "family": "ot_asset_quality",
+      "expected_positive": true,
+      "description": "Simulated unauthorized change with blank asset and a separate authorized change.",
+      "label_rationale": "Simulated unauthorized change with blank asset and a separate authorized change.",
+      "quality_conditions": [
+        "blank_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-03-31T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": " ",
+          "value": "synthetic-change",
+          "authorized": "false"
+        },
+        {
+          "timestamp": "2026-03-31T00:00:25Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-58",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-059",
+      "rule_id": "CSAI-003",
+      "family": "ot_asset_quality",
+      "expected_positive": false,
+      "description": "Authorized maintenance with missing asset metadata.",
+      "label_rationale": "Authorized maintenance with missing asset metadata.",
+      "quality_conditions": [
+        "missing_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-01T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "authorized": "true",
+          "value": "synthetic-change"
+        },
+        {
+          "timestamp": "2026-04-01T00:00:15Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-59",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-060",
+      "rule_id": "CSAI-003",
+      "family": "ot_asset_quality",
+      "expected_positive": false,
+      "description": "Authorized maintenance with blank asset metadata incorrectly labeled as unauthorized.",
+      "label_rationale": "Authorized maintenance with blank asset metadata incorrectly labeled as unauthorized.",
+      "quality_conditions": [
+        "blank_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-02T00:00:00Z",
+          "event_type": "ot_setpoint_change",
+          "asset": " ",
+          "value": "synthetic-change",
+          "authorized": "false"
+        },
+        {
+          "timestamp": "2026-04-02T00:00:25Z",
+          "event_type": "ot_setpoint_change",
+          "asset": "asset-60",
+          "value": "synthetic-change",
+          "authorized": "true"
+        }
+      ]
+    },
+    {
+      "id": "RD-061",
+      "rule_id": "CSAI-004",
+      "family": "mw_asset_quality",
+      "expected_positive": true,
+      "description": "Simulated malware incident reported with missing asset and another ordinary endpoint event.",
+      "label_rationale": "Simulated malware incident reported with missing asset and another ordinary endpoint event.",
+      "quality_conditions": [
+        "missing_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-03T00:00:00Z",
+          "event_type": "malware_detected"
+        },
+        {
+          "timestamp": "2026-04-03T00:00:40Z",
+          "event_type": "process_started",
+          "asset": "asset-61"
+        }
+      ]
+    },
+    {
+      "id": "RD-062",
+      "rule_id": "CSAI-004",
+      "family": "mw_asset_quality",
+      "expected_positive": true,
+      "description": "Simulated malware incident reported with blank asset identifier.",
+      "label_rationale": "Simulated malware incident reported with blank asset identifier.",
+      "quality_conditions": [
+        "blank_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-04T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": " "
+        },
+        {
+          "timestamp": "2026-04-04T00:00:50Z",
+          "event_type": "process_started",
+          "asset": "asset-62"
+        }
+      ]
+    },
+    {
+      "id": "RD-063",
+      "rule_id": "CSAI-004",
+      "family": "mw_asset_quality",
+      "expected_positive": false,
+      "description": "Benign activity incorrectly reported with missing asset; same observable pattern.",
+      "label_rationale": "Benign activity incorrectly reported with missing asset; same observable pattern.",
+      "quality_conditions": [
+        "missing_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-05T00:00:00Z",
+          "event_type": "malware_detected"
+        },
+        {
+          "timestamp": "2026-04-05T00:00:40Z",
+          "event_type": "process_started",
+          "asset": "asset-63"
+        }
+      ]
+    },
+    {
+      "id": "RD-064",
+      "rule_id": "CSAI-004",
+      "family": "mw_asset_quality",
+      "expected_positive": false,
+      "description": "Benign activity incorrectly reported with blank asset; same observable pattern.",
+      "label_rationale": "Benign activity incorrectly reported with blank asset; same observable pattern.",
+      "quality_conditions": [
+        "blank_asset"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-06T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": " "
+        },
+        {
+          "timestamp": "2026-04-06T00:00:50Z",
+          "event_type": "process_started",
+          "asset": "asset-64"
+        }
+      ]
+    },
+    {
+      "id": "RD-065",
+      "rule_id": "CSAI-004",
+      "family": "mw_replayed_reports",
+      "expected_positive": true,
+      "description": "Simulated malware notification with collector replay and other routine activity.",
+      "label_rationale": "Simulated malware notification with collector replay and other routine activity.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-07T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-65",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-04-07T00:00:30Z",
+          "event_type": "process_started",
+          "asset": "asset-65-b",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-04-07T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-65",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-066",
+      "rule_id": "CSAI-004",
+      "family": "mw_replayed_reports",
+      "expected_positive": true,
+      "description": "Simulated malware notifications on two synthetic assets with one replay.",
+      "label_rationale": "Simulated malware notifications on two synthetic assets with one replay.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-08T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-66",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-04-08T00:00:45Z",
+          "event_type": "malware_detected",
+          "asset": "asset-66-b",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-04-08T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-66",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-067",
+      "rule_id": "CSAI-004",
+      "family": "mw_replayed_reports",
+      "expected_positive": false,
+      "description": "Benign notification incorrectly reported with a replay and routine activity.",
+      "label_rationale": "Benign notification incorrectly reported with a replay and routine activity.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-09T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-67",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-04-09T00:00:30Z",
+          "event_type": "process_started",
+          "asset": "asset-67-b",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-04-09T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-67",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-068",
+      "rule_id": "CSAI-004",
+      "family": "mw_replayed_reports",
+      "expected_positive": false,
+      "description": "Legitimate endpoint activity with replayed routine record.",
+      "label_rationale": "Legitimate endpoint activity with replayed routine record.",
+      "quality_conditions": [
+        "exact_duplicate"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-10T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-68",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        },
+        {
+          "timestamp": "2026-04-10T00:00:45Z",
+          "event_type": "process_started",
+          "asset": "asset-68-b",
+          "source": "synthetic-collector",
+          "event_id": "event-1"
+        },
+        {
+          "timestamp": "2026-04-10T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-68",
+          "source": "synthetic-collector",
+          "event_id": "event-0"
+        }
+      ]
+    },
+    {
+      "id": "RD-069",
+      "rule_id": "CSAI-004",
+      "family": "mw_conflicting_event_id",
+      "expected_positive": true,
+      "description": "Simulated malware incident with conflicting collector event types for a single identifier.",
+      "label_rationale": "Simulated malware incident with conflicting collector event types for a single identifier.",
+      "quality_conditions": [
+        "conflicting_event_id"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-11T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-69",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        },
+        {
+          "timestamp": "2026-04-11T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-69",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-070",
+      "rule_id": "CSAI-004",
+      "family": "mw_conflicting_event_id",
+      "expected_positive": true,
+      "description": "Simulated malware incident with conflicting collector types in reverse order.",
+      "label_rationale": "Simulated malware incident with conflicting collector types in reverse order.",
+      "quality_conditions": [
+        "conflicting_event_id"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-12T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-70",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        },
+        {
+          "timestamp": "2026-04-12T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-70",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-071",
+      "rule_id": "CSAI-004",
+      "family": "mw_conflicting_event_id",
+      "expected_positive": false,
+      "description": "Benign activity with inconsistent collector event types; same observable pattern.",
+      "label_rationale": "Benign activity with inconsistent collector event types; same observable pattern.",
+      "quality_conditions": [
+        "conflicting_event_id"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-13T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-71",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        },
+        {
+          "timestamp": "2026-04-13T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-71",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-072",
+      "rule_id": "CSAI-004",
+      "family": "mw_conflicting_event_id",
+      "expected_positive": false,
+      "description": "Benign activity with inconsistent collector event types in reverse order.",
+      "label_rationale": "Benign activity with inconsistent collector event types in reverse order.",
+      "quality_conditions": [
+        "conflicting_event_id"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-14T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-72",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        },
+        {
+          "timestamp": "2026-04-14T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-72",
+          "source": "synthetic-collector",
+          "event_id": "report-1"
+        }
+      ]
+    },
+    {
+      "id": "RD-073",
+      "rule_id": "CSAI-004",
+      "family": "mw_unobserved_incident",
+      "expected_positive": true,
+      "description": "Simulated malware incident without corresponding detection report; routine observations only.",
+      "label_rationale": "Simulated malware incident without corresponding detection report; routine observations only.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-04-15T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-73"
+        },
+        {
+          "timestamp": "2026-04-15T00:00:55Z",
+          "event_type": "process_started",
+          "asset": "asset-73"
+        }
+      ]
+    },
+    {
+      "id": "RD-074",
+      "rule_id": "CSAI-004",
+      "family": "mw_unobserved_incident",
+      "expected_positive": true,
+      "description": "Simulated malware incident without corresponding detection report in mixed endpoint activity.",
+      "label_rationale": "Simulated malware incident without corresponding detection report in mixed endpoint activity.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-04-16T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-74"
+        },
+        {
+          "timestamp": "2026-04-16T00:00:35Z",
+          "event_type": "process_started",
+          "asset": "asset-74-b"
+        }
+      ]
+    },
+    {
+      "id": "RD-075",
+      "rule_id": "CSAI-004",
+      "family": "mw_unobserved_incident",
+      "expected_positive": false,
+      "description": "Routine activity with no malware incident; matches a positive scenario observationally.",
+      "label_rationale": "Routine activity with no malware incident; matches a positive scenario observationally.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-04-17T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-75"
+        },
+        {
+          "timestamp": "2026-04-17T00:00:55Z",
+          "event_type": "process_started",
+          "asset": "asset-75"
+        }
+      ]
+    },
+    {
+      "id": "RD-076",
+      "rule_id": "CSAI-004",
+      "family": "mw_unobserved_incident",
+      "expected_positive": false,
+      "description": "Routine activity across two endpoints with no malware incident.",
+      "label_rationale": "Routine activity across two endpoints with no malware incident.",
+      "quality_conditions": [],
+      "events": [
+        {
+          "timestamp": "2026-04-18T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-76"
+        },
+        {
+          "timestamp": "2026-04-18T00:00:35Z",
+          "event_type": "process_started",
+          "asset": "asset-76-b"
+        }
+      ]
+    },
+    {
+      "id": "RD-077",
+      "rule_id": "CSAI-004",
+      "family": "mw_timestamp_quality",
+      "expected_positive": true,
+      "description": "Simulated malware report with invalid timestamp alongside valid routine activity.",
+      "label_rationale": "Simulated malware report with invalid timestamp alongside valid routine activity.",
+      "quality_conditions": [
+        "invalid_timestamp"
+      ],
+      "events": [
+        {
+          "timestamp": "invalid-synthetic-time",
+          "event_type": "malware_detected",
+          "asset": "asset-77"
+        },
+        {
+          "timestamp": "2026-04-19T00:00:40Z",
+          "event_type": "process_started",
+          "asset": "asset-77"
+        }
+      ]
+    },
+    {
+      "id": "RD-078",
+      "rule_id": "CSAI-004",
+      "family": "mw_timestamp_quality",
+      "expected_positive": true,
+      "description": "Simulated malware notification with out-of-order delivery and a routine event.",
+      "label_rationale": "Simulated malware notification with out-of-order delivery and a routine event.",
+      "quality_conditions": [
+        "out_of_order"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-20T00:00:50Z",
+          "event_type": "process_started",
+          "asset": "asset-78"
+        },
+        {
+          "timestamp": "2026-04-20T00:00:00Z",
+          "event_type": "malware_detected",
+          "asset": "asset-78"
+        }
+      ]
+    },
+    {
+      "id": "RD-079",
+      "rule_id": "CSAI-004",
+      "family": "mw_timestamp_quality",
+      "expected_positive": false,
+      "description": "Benign activity incorrectly reported with invalid timestamp alongside routine activity.",
+      "label_rationale": "Benign activity incorrectly reported with invalid timestamp alongside routine activity.",
+      "quality_conditions": [
+        "invalid_timestamp"
+      ],
+      "events": [
+        {
+          "timestamp": "invalid-synthetic-time",
+          "event_type": "malware_detected",
+          "asset": "asset-79"
+        },
+        {
+          "timestamp": "2026-04-21T00:00:40Z",
+          "event_type": "process_started",
+          "asset": "asset-79"
+        }
+      ]
+    },
+    {
+      "id": "RD-080",
+      "rule_id": "CSAI-004",
+      "family": "mw_timestamp_quality",
+      "expected_positive": false,
+      "description": "Routine endpoint activity delivered out of order.",
+      "label_rationale": "Routine endpoint activity delivered out of order.",
+      "quality_conditions": [
+        "out_of_order"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-04-22T00:00:50Z",
+          "event_type": "process_started",
+          "asset": "asset-80"
+        },
+        {
+          "timestamp": "2026-04-22T00:00:00Z",
+          "event_type": "process_started",
+          "asset": "asset-80"
+        }
+      ]
+    }
+  ]
+}
