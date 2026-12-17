@@ -3,6 +3,8 @@
 Reference digests were computed from the pre-integration engine copy
 (SHA-256 8b4b90abc1ca9b12ccd61e8acf2920e1f1747422d53bef3c2ffd73beb8893002).
 Only historical and development fixtures are used; no reserved inputs.
+CSAI-002 review intentionally changes RD-024 only. The original development
+reference is retained below; all other 79 snapshots retain their own digest.
 """
 from copy import deepcopy
 import csv
@@ -17,11 +19,13 @@ from src.event_quality import assess_event_quality
 
 
 DATA = Path(__file__).resolve().parents[1] / "data"
+ORIGINAL_DEVELOPMENT_DIGEST = "c6385a20d8ffbe87b73aada743c3bd6f9f1a02090703af28873ce881741b2d4f"
+UNCHANGED_DEVELOPMENT_DIGEST = "bb4634cb9dcd0e2ed238430d6fe58649ad5399b08bb0b506110cab780e376cf5"
 FIXTURES = [
     ("evaluation_scenarios.json", 16,
      "5a683f57ad84dc4c5ed4fb66a6f66c32147909562f4ae2bfb47730e02fe249af"),
     ("rule_improvement_development_v1.0.0.json", 80,
-     "c6385a20d8ffbe87b73aada743c3bd6f9f1a02090703af28873ce881741b2d4f"),
+     "acb7afe585216b6da5da9533fce9b1ac2e65a6bf3c81df95269ff3929a8d66f4"),
 ]
 TS = "2026-12-17T12:00:00Z"
 
@@ -65,6 +69,14 @@ def test_reference_regression(filename, count, reference):
         quality_results.append(quality)
     assert digest(plain_results) == reference
     assert digest(quality_results) == reference
+    if filename == "rule_improvement_development_v1.0.0.json":
+        assert reference != ORIGINAL_DEVELOPMENT_DIGEST
+        unchanged = [r for r in plain_results if r["id"] != "RD-024"]
+        assert len(unchanged) == 79
+        assert digest(unchanged) == UNCHANGED_DEVELOPMENT_DIGEST
+        changed = next(r for r in plain_results if r["id"] == "RD-024")
+        assert not changed["alerts"]
+        assert not changed["triage"]
 
 
 def test_opt_in_only(monkeypatch):
