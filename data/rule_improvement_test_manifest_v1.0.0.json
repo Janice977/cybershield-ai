@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "dataset_file": "rule_improvement_test_v1.0.0.json",
+  "dataset_version": "1.0.0",
+  "protocol_version": "1.0.0",
+  "partition": "test",
+  "created_on": "2026-12-17",
+  "sha256": "e47c35113ec217b64d6fa16b9c8656d7f7c7a2e8378b55e3fbfd4dd324da1d17",
+  "bytes": 462002,
+  "scenario_count": 160,
+  "per_rule": {
+    "CSAI-001": {
+      "positive": 20,
+      "negative": 20,
+      "total": 40
+    },
+    "CSAI-002": {
+      "positive": 20,
+      "negative": 20,
+      "total": 40
+    },
+    "CSAI-003": {
+      "positive": 20,
+      "negative": 20,
+      "total": 40
+    },
+    "CSAI-004": {
+      "positive": 20,
+      "negative": 20,
+      "total": 40
+    }
+  },
+  "positive_count": 80,
+  "negative_count": 80,
+  "release_condition": "Keep dataset content outside public repository and candidate development until candidate and evaluation contract are frozen. Do not use this partition for tuning.",
+  "custody_note": "Local copy supplied to maintainer. The same AI assistant participated in dataset generation; independent custody, blind evaluation and independent label review are not established.",
+  "validation_note": "JSON, unique IDs, counts, label types, family name separation and relative-time order-sensitive structural signatures with consistent identifier renaming checked locally, with and without collector fields. No detector execution. Cross-partition exact signature overlap was zero under both methods. These checks do not establish semantic family independence or statistical independence. Intentional opposite-label equivalent patterns are retained.",
+  "development_sha256": "6df80a1651974c078cd0f2d997bdc3859b345e26f2a576b2a83145b4ed2292d8",
+  "challenges_sha256": "e94bbb93b7029ef9586c0b9d8ba3800630b68bed4e32625e7fdf60ec243f4292",
+  "historical_dataset_sha256": "21a649fece5acdd931d4170c758d957140d4fb8d8e0d6a07a83d0fe787597c37",
+  "protocol_sha256": "54c94fa16d40a734d602d908eae9527f037bac4f62f98d5c39420d14c128c451"
+}
