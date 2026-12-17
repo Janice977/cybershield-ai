@@ -360,7 +360,9 @@ def detect(
             accounts = {
                 x["username"]
                 for x in w
-                if x["username"]
+                # Whitespace-only values do not identify an account.
+                # Preserve nonblank account names and the original evidence.
+                if isinstance(x["username"], str) and x["username"].strip()
             }
 
             if (
