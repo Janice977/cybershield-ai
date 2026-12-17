@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "dataset_file": "rule_improvement_challenges_v1.0.0.json",
+  "dataset_version": "1.0.0",
+  "protocol_version": "1.0.0",
+  "partition": "challenge",
+  "created_on": "2026-12-17",
+  "sha256": "e94bbb93b7029ef9586c0b9d8ba3800630b68bed4e32625e7fdf60ec243f4292",
+  "bytes": 70962,
+  "scenario_count": 40,
+  "per_rule": {
+    "CSAI-001": 10,
+    "CSAI-002": 10,
+    "CSAI-003": 10,
+    "CSAI-004": 10
+  },
+  "inconclusive_count": 40,
+  "release_condition": "Keep dataset content outside the public repository and candidate development until the candidate and evaluation contract are frozen. Do not use this partition for tuning.",
+  "custody_note": "Local copy supplied to maintainer; independent custody and blind evaluation are not established. Test partition not yet created.",
+  "validation_note": "JSON structure, scenario IDs, counts, raw quality annotations and order-sensitive structural signatures checked locally. No detector predictions inspected. Structural check does not establish statistical independence.",
+  "development_sha256": "6df80a1651974c078cd0f2d997bdc3859b345e26f2a576b2a83145b4ed2292d8",
+  "historical_dataset_sha256": "21a649fece5acdd931d4170c758d957140d4fb8d8e0d6a07a83d0fe787597c37"
+}
