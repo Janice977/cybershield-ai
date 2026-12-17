@@ -9,6 +9,7 @@ import ipaddress
 import hashlib
 from pathlib import Path
 
+from src.event_quality import assess_event_quality
 from src.version import VERSION
 from src.processing_trace import record_step
 
@@ -39,7 +40,7 @@ RULES = {
 }
 
 
-def read_events(path, trace=None):
+def read_events(path, trace=None, *, diagnostics=None):
     """Read, validate and normalize CSV or JSON events."""
 
     path = Path(path)
@@ -76,7 +77,7 @@ def read_events(path, trace=None):
 
     stats = {}
 
-    events = normalize(rows, stats=stats)
+    events = normalize(rows, stats=stats, diagnostics=diagnostics)
 
     record_step(
         trace,
@@ -90,8 +91,21 @@ def read_events(path, trace=None):
     return events
 
 
-def normalize(rows, stats=None):
-    """Normalize events and safely remove exact duplicates."""
+def normalize(rows, stats=None, *, diagnostics=None):
+    """Normalize events and safely remove exact duplicates.
+
+    When requested, append aggregate quality diagnostics from raw records.
+    Diagnostics are not alerts and never influence normalization or detection.
+    """
+
+    quality = None
+    if diagnostics is not None:
+        if not isinstance(diagnostics, list):
+            raise TypeError("diagnostics must be a list or None")
+        # Preserve one-shot iterable support without consuming rows twice.
+        if not isinstance(rows, (list, tuple)):
+            rows = list(rows)
+        quality = assess_event_quality(rows)
 
     out = []
     seen = set()
@@ -179,6 +193,9 @@ def normalize(rows, stats=None):
             "invalid": invalid,
             "duplicates": duplicates
         })
+
+    if diagnostics is not None:
+        diagnostics.extend(quality)
 
     return sorted(
         out,
